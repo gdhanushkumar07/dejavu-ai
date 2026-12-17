@@ -559,7 +559,7 @@ function App({ user, logout }) {
             <h1>{page}</h1>
             <p>{descriptions[page]}</p>
           </header>
-          {profile &&
+          {profile && !tourOpen &&
             (welcome ? (
               <section className="guide">
                 <div>
@@ -594,7 +594,7 @@ function App({ user, logout }) {
             ))}
           {route && (
             <div className="columns">
-              <div>
+              <div data-tour={route === "advise" ? "advisor-area" : undefined}>
                 {page === "Accounts" && (
                   <div className="account-history" data-tour="account-card">
                     <h3>Account opportunities</h3>
@@ -604,11 +604,15 @@ function App({ user, logout }) {
                         <p>{handover}</p>
                       </>
                     )}
-                    {step !== 1 && (
-                      <button onClick={() => go("Deal Advisor")}>
-                        Ask Dejavu for advice
-                      </button>
-                    )}
+                    <button
+                      onClick={() => {
+                        if (tourOpen && tourStep === 1) handleTourStep(2);
+                        else if (step === 1) complete();
+                        else go("Deal Advisor");
+                      }}
+                    >
+                      Ask Dejavu for advice
+                    </button>
                     {[
                       ...new Set([
                         initialDeal.account,
@@ -1097,6 +1101,50 @@ function App({ user, logout }) {
       <SpotlightTour
         open={tourOpen}
         step={tourStep}
+        ready={
+          [
+            true,
+            true,
+            !!latest,
+            inspected,
+            [true, false].every((mode) =>
+              records.some((r) => r.route === "advise" && r.mode === mode),
+            ),
+            !!latest || progress.retained,
+            !!searched?.length,
+          ][tourStep]
+        }
+        statusHint={
+          [
+            "",
+            "",
+            busy === "advise"
+              ? "Calling Hindsight + Groq…"
+              : latest
+                ? "✓ Recommendation generated — click Next to inspect evidence."
+                : "Click 'Generate deal recommendation' in the highlighted box.",
+            inspected
+              ? "✓ Source record inspected — click Next to compare Memory ON/OFF."
+              : "Expand any record in the highlighted Memory panel.",
+            [true, false].every((mode) =>
+              records.some((r) => r.route === "advise" && r.mode === mode),
+            )
+              ? "✓ Memory ON and OFF compared — click Next to record a close."
+              : "Run once with Memory ON, then toggle OFF and generate again.",
+            busy === "close"
+              ? "Saving outcome & distilling lesson…"
+              : progress.retained
+                ? "✓ Lesson retained in Hindsight — click Next to inspect it."
+                : "Click 'Close deal and save lesson', then confirm.",
+            busy === "search"
+              ? "Searching Hindsight…"
+              : searched?.length
+                ? "✓ Retained lesson retrieved — click Finish to complete."
+                : progress.retained
+                  ? "Click 'Search retained deal memories' in the highlighted box."
+                  : "Save a lesson in step 6 first, or click Finish.",
+          ][tourStep]
+        }
         onStep={handleTourStep}
         onClose={() => setTourOpen(false)}
         onFinish={() => {

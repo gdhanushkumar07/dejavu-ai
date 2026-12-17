@@ -90,65 +90,68 @@ export const spotlightSteps = [
     page: "Overview",
     selector: '[data-tour="nav"]',
     title: "Workspace navigation",
-    body: "Move between Overview, Accounts, Deal Advisor, Risk Intelligence, Close & Learn, and Memory Explorer. Every decision flows through these six rooms.",
+    body: "Use these six rooms to inspect accounts, generate deal advice, check risk, record closes, and explore Hindsight memory. Click Next to open Acme Payments.",
   },
   {
     page: "Accounts",
     selector: '[data-tour="account-card"]',
     title: "Sample account · Acme Payments",
-    body: "Priya inherited a $60,000 fintech opportunity vs. Nimbus with a 20% discount ask, Rahul's June pricing promise, and an open CFO security concern.",
+    body: "Priya inherited a $60,000 deal vs. Nimbus with a 20% discount ask and an open CFO security concern. Click 'Ask Dejavu for advice' inside the highlight or click Next.",
   },
   {
     page: "Deal Advisor",
-    selector: "#deal-request",
+    selector: '[data-tour="advisor-area"]',
     title: "Deal Advisor",
-    body: "Acme's request is pre-filled here. Generate a recommendation to combine Hindsight deal memory with Groq structured reasoning and citation checks.",
+    body: "Acme's details are pre-filled. Click 'Generate deal recommendation' right inside this highlighted form to call Hindsight and Groq, then click Next.",
   },
   {
     page: "Deal Advisor",
     selector: "#supporting-evidence",
     title: "Supporting deal evidence",
-    body: "Expand cited records in the Memory panel. Winning precedents show the terms buyers accepted; losing precedents warn where discounts alone failed.",
+    body: "Expand any cited deal in the Memory panel to inspect the source notes. Winning precedents show accepted terms; losing precedents warn where discounts failed.",
   },
   {
     page: "Deal Advisor",
-    selector: '[data-tour="memory-control"]',
+    selector: "#deal-request",
     title: "Memory ON vs. OFF",
-    body: "Switch Hindsight memory ON and OFF on the same deal to compare evidence-backed advice against generic guidance with zero historical citations.",
+    body: "Toggle Hindsight memory ON and OFF inside this highlighted form and click 'Generate deal recommendation' each time to compare evidence-backed vs. generic advice.",
   },
   {
     page: "Close & Learn",
     selector: "#deal-request",
     title: "Close & Learn",
-    body: "Review Orbit Finance's 19% loss with one contact. Confirm before saving to distill a reusable lesson into your isolated walkthrough memory.",
+    body: "Review Orbit Finance's 19% loss and click 'Close deal and save lesson' → 'Confirm & save lesson' to retain it in your isolated walkthrough bank.",
   },
   {
     page: "Memory Explorer",
     selector: '[data-tour="memory-explorer"]',
     title: "Memory Explorer",
-    body: "Search your walkthrough bank to inspect retained lessons, source deals, and outcomes so every future recommendation stays transparent.",
+    body: "Click 'Search retained deal memories' to inspect the Orbit Finance lesson in Hindsight and verify what future recommendations can cite.",
   },
 ];
 
-export function SpotlightTour({ open, step, onStep, onClose, onFinish }) {
+export function SpotlightTour({
+  open,
+  step,
+  ready,
+  statusHint,
+  onStep,
+  onClose,
+  onFinish,
+}) {
   const [rect, setRect] = useState(null);
   const cardRef = useRef(null);
-  const [cardHeight, setCardHeight] = useState(210);
+  const [cardSize, setCardSize] = useState({ width: 350, height: 220 });
   const current = spotlightSteps[step];
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e) => {
       if (e.key === "Escape") onClose();
-      if (e.key === "ArrowLeft" && step > 0) onStep(step - 1);
-      if (e.key === "ArrowRight") {
-        if (step < spotlightSteps.length - 1) onStep(step + 1);
-        else onFinish();
-      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, step, onClose, onFinish, onStep]);
+  }, [open, onClose]);
 
   useLayoutEffect(() => {
     if (!open || !current) return;
@@ -169,19 +172,20 @@ export function SpotlightTour({ open, step, onStep, onClose, onFinish }) {
       const r = el.getBoundingClientRect();
       if (r.width === 0 && r.height === 0) return;
       const pad = 6;
-      setRect({
-        top: Math.max(8, r.top - pad),
-        left: Math.max(8, r.left - pad),
-        width: Math.min(window.innerWidth - 16, r.width + pad * 2),
-        height: r.height + pad * 2,
-      });
+      const top = Math.max(8, r.top - pad);
+      const left = Math.max(8, r.left - pad);
+      const width = Math.min(window.innerWidth - left - 8, r.width + pad * 2);
+      const height = Math.min(window.innerHeight - top - 8, r.height + pad * 2);
+      setRect({ top, left, width, height });
       if (cardRef.current) {
-        setCardHeight(cardRef.current.offsetHeight || 210);
+        setCardSize({
+          width: cardRef.current.offsetWidth || 350,
+          height: cardRef.current.offsetHeight || 220,
+        });
       }
     };
     measure();
-    const timer = setInterval(measure, 120);
-    const stopTimer = setTimeout(() => clearInterval(timer), 700);
+    const timer = setInterval(measure, 150);
     const onUpdate = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(measure);
@@ -190,62 +194,101 @@ export function SpotlightTour({ open, step, onStep, onClose, onFinish }) {
     window.addEventListener("scroll", onUpdate, { passive: true });
     return () => {
       clearInterval(timer);
-      clearTimeout(stopTimer);
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onUpdate);
       window.removeEventListener("scroll", onUpdate);
     };
-  }, [open, step, current]);
+  }, [open, step, current, statusHint, ready]);
 
   if (!open || !current) return null;
 
   const vw = window.innerWidth;
   const vh = window.innerHeight;
-  const cardW = Math.min(360, vw - 24);
+  const cardW = Math.min(350, vw - 24);
+  const cardH = cardSize.height;
 
-  let popoverTop = vh / 2 - cardHeight / 2;
+  let popoverTop = vh - cardH - 16;
   let popoverLeft = Math.max(12, (vw - cardW) / 2);
-  let placeAbove = false;
-  let arrowLeft = cardW / 2;
+  let placement = "below";
+  let arrowPos = cardW / 2;
 
   if (rect) {
     const spaceBelow = vh - (rect.top + rect.height);
     const spaceAbove = rect.top;
-    if (spaceBelow >= cardHeight + 18 || spaceBelow >= spaceAbove) {
-      popoverTop = Math.min(vh - cardHeight - 12, rect.top + rect.height + 14);
-      placeAbove = false;
+    const spaceRight = vw - (rect.left + rect.width);
+    const spaceLeft = rect.left;
+
+    if (spaceBelow >= cardH + 20) {
+      placement = "below";
+      popoverTop = rect.top + rect.height + 14;
+      popoverLeft = Math.max(12, Math.min(vw - cardW - 12, rect.left));
+      arrowPos = Math.max(20, Math.min(cardW - 20, rect.left + rect.width / 2 - popoverLeft));
+    } else if (spaceAbove >= cardH + 20) {
+      placement = "above";
+      popoverTop = rect.top - cardH - 14;
+      popoverLeft = Math.max(12, Math.min(vw - cardW - 12, rect.left));
+      arrowPos = Math.max(20, Math.min(cardW - 20, rect.left + rect.width / 2 - popoverLeft));
+    } else if (spaceRight >= cardW + 24 && vw >= 900) {
+      placement = "right";
+      popoverLeft = rect.left + rect.width + 16;
+      popoverTop = Math.max(16, Math.min(vh - cardH - 16, rect.top + 12));
+      arrowPos = Math.max(20, Math.min(cardH - 20, rect.top + 40 - popoverTop));
+    } else if (spaceLeft >= cardW + 24 && vw >= 900) {
+      placement = "left";
+      popoverLeft = rect.left - cardW - 16;
+      popoverTop = Math.max(16, Math.min(vh - cardH - 16, rect.top + 12));
+      arrowPos = Math.max(20, Math.min(cardH - 20, rect.top + 40 - popoverTop));
     } else {
-      popoverTop = Math.max(12, rect.top - cardHeight - 14);
-      placeAbove = true;
+      placement = "floating";
+      popoverTop = vh - cardH - 12;
+      popoverLeft = Math.max(12, vw - cardW - 16);
     }
-    const targetCenter = rect.left + rect.width / 2;
-    popoverLeft = Math.max(12, Math.min(vw - cardW - 12, rect.left));
-    arrowLeft = Math.max(20, Math.min(cardW - 20, targetCenter - popoverLeft));
   }
 
   return (
-    <div className="spotlight-layer" role="dialog" aria-modal="true" aria-label="Interactive story tour">
-      <div className="spotlight-clickcatch" onClick={onClose} aria-hidden="true" />
-      {rect && (
-        <div
-          className="spotlight-ring"
-          style={{
-            top: rect.top,
-            left: rect.left,
-            width: rect.width,
-            height: rect.height,
-          }}
-          aria-hidden="true"
-        />
+    <div className="spotlight-layer" role="dialog" aria-modal="false" aria-label="Interactive story tour">
+      {rect ? (
+        <>
+          <div className="spotlight-dim" style={{ top: 0, left: 0, right: 0, height: rect.top }} />
+          <div
+            className="spotlight-dim"
+            style={{ top: rect.top, left: 0, width: rect.left, height: rect.height }}
+          />
+          <div
+            className="spotlight-dim"
+            style={{
+              top: rect.top,
+              left: rect.left + rect.width,
+              right: 0,
+              height: rect.height,
+            }}
+          />
+          <div
+            className="spotlight-dim"
+            style={{ top: rect.top + rect.height, left: 0, right: 0, bottom: 0 }}
+          />
+          <div
+            className="spotlight-ring"
+            style={{
+              top: rect.top,
+              left: rect.left,
+              width: rect.width,
+              height: rect.height,
+            }}
+            aria-hidden="true"
+          />
+        </>
+      ) : (
+        <div className="spotlight-dim" style={{ inset: 0 }} />
       )}
       <div
         ref={cardRef}
-        className={"spotlight-card " + (placeAbove ? "above" : "below")}
+        className={"spotlight-card " + placement}
         style={{
           top: popoverTop,
           left: popoverLeft,
           width: cardW,
-          "--arrow-left": arrowLeft + "px",
+          "--arrow-pos": arrowPos + "px",
         }}
       >
         <div className="spotlight-head">
@@ -262,6 +305,11 @@ export function SpotlightTour({ open, step, onStep, onClose, onFinish }) {
           </button>
         </div>
         <p>{current.body}</p>
+        {statusHint && (
+          <div className={"spotlight-status " + (ready ? "done" : "")}>
+            {statusHint}
+          </div>
+        )}
         <div className="spotlight-foot">
           <span>
             {step + 1} of {spotlightSteps.length}
