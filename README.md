@@ -158,7 +158,7 @@ npm run build --prefix frontend
 ### Vercel (Frontend)
 - Set `frontend` as the Root Directory (allow access to source files outside `frontend` for shared demo data/charts).
 - Set `VITE_API_BASE=https://dejavu-ai-6br4.onrender.com` (or configure an `/api/*` rewrite).
-- Optionally set `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, and `VITE_FIREBASE_APP_ID` for live Firebase Email/Password auth.
+- Optionally set `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, and `VITE_FIREBASE_APP_ID` for live Firebase Email/Password auth. To show Google sign-in, enable Google in Firebase Authentication, authorize the deployed domain, set `VITE_GOOGLE_SIGN_IN=true`, and rebuild. Demo accounts require none of these settings.
 
 ---
 

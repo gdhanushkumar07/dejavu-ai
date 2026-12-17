@@ -8,6 +8,10 @@ import {
   onAuthStateChanged,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   signOut,
 } from "firebase/auth";
 import { Eye, EyeOff } from "lucide-react";
@@ -67,6 +71,7 @@ export default function Access({ children }) {
     async function restore() {
       try {
         await setPersistence(auth, browserLocalPersistence);
+        await getRedirectResult(auth);
       } catch (e) {
         setError(explain(e));
       }
@@ -83,6 +88,24 @@ export default function Access({ children }) {
     if (workspace && !user) location.replace("/login");
     if (!workspace && user) location.replace("/app");
   }, [user]);
+  async function google() {
+    setBusy(true);
+    setError("");
+    const provider = new GoogleAuthProvider();
+    try {
+      await signInWithPopup(auth, provider);
+    } catch (e) {
+      if (e.code === "auth/popup-blocked") {
+        try {
+          await signInWithRedirect(auth, provider);
+        } catch (err) {
+          setError(explain(err));
+        }
+      } else setError(explain(e));
+    } finally {
+      setBusy(false);
+    }
+  }
   async function submit(event) {
     event.preventDefault();
     setError("");
@@ -111,6 +134,16 @@ export default function Access({ children }) {
           </summary>
           <form onSubmit={submit}>
             {emulator && <p>Local Firebase emulator · Demo accounts only</p>}
+            {(emulator || env.VITE_GOOGLE_SIGN_IN === "true") && (
+              <button
+                className="primary"
+                type="button"
+                disabled={busy}
+                onClick={google}
+              >
+                Continue with Google
+              </button>
+            )}
             <label className="field">
               Email
               <input

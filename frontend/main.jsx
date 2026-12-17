@@ -260,6 +260,7 @@ function App({ user, logout }) {
             (r) =>
               r.account ===
                 (route === "close" ? closing.account : deal.account) &&
+              (step < 0 || r.step === step) &&
               r.route === route &&
               (route !== "advise" || r.mode === memory),
           );
@@ -271,6 +272,19 @@ function App({ user, logout }) {
   async function submit(e) {
     e.preventDefault();
     if (busy) return;
+    if (
+      route === "close" &&
+      !window.confirm(
+        "Save the " +
+          closing.outcome +
+          " outcome for " +
+          closing.account +
+          " at " +
+          closing.discount_pct +
+          "% off?",
+      )
+    )
+      return;
     setBusy(route);
     setError(null);
     const payload = {
@@ -311,6 +325,7 @@ function App({ user, logout }) {
       setRecords((rs) => [
         {
           route,
+          step,
           result,
           account: input.account,
           mode: route === "advise" ? memory : true,
@@ -417,11 +432,42 @@ function App({ user, logout }) {
             <h1>{page}</h1>
             <p>{descriptions[page]}</p>
           </header>
-          {profile && <Guide profile={profile} step={step} exit={logout} />}
+          {profile && (
+            <Guide
+              profile={profile}
+              step={step}
+              needsAction={step >= 0 && step < 6 && !latest}
+              exit={logout}
+            />
+          )}
           {route && (
             <div className="columns">
               <div>
-                <form aria-busy={busy === route} onSubmit={submit}>
+                {page === "Accounts" && (
+                  <div className="account-history">
+                    <h3>Accounts in this session</h3>
+                    {[
+                      ...new Set([
+                        initialDeal.account,
+                        ...records.map((r) => r.account),
+                      ]),
+                    ].map((name) => (
+                      <button
+                        type="button"
+                        aria-pressed={deal.account === name}
+                        key={name}
+                        onClick={() => update("account", name)}
+                      >
+                        {name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <form
+                  id="deal-request"
+                  aria-busy={busy === route}
+                  onSubmit={submit}
+                >
                   <div className="form-title">
                     <span className="icon-box">
                       {route === "close" ? <BookOpen /> : <FolderClosed />}
@@ -679,6 +725,14 @@ function App({ user, logout }) {
                 >
                   Review the offer <ArrowRight size={16} />
                 </button>
+                {records.some((r) => r.route === "advise") && (
+                  <section>
+                    <h3>Latest recommendation</h3>
+                    <Answer
+                      record={records.find((r) => r.route === "advise")}
+                    />
+                  </section>
+                )}
                 <Backtest />
                 <h2>Workspace activity</h2>
                 <small>This session</small>

@@ -17,6 +17,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Evidence, Segmented } from "./ui";
 import example from "../backend/cache/demo.json";
 import "./story.css";
+import DealStory from "./DealStory";
 
 gsap.registerPlugin(ScrollTrigger);
 const links = [
@@ -140,7 +141,7 @@ function PublicNav() {
         ))}
         <a href="/login">Demo accounts</a>
       </div>
-      <a className="cta" href="/demo?role=rep#step-1">
+      <a className="cta" href="#how">
         Story mode
       </a>
       <button
@@ -165,24 +166,6 @@ function Chapter({ title, children, id }) {
     </section>
   );
 }
-const steps = [
-  [
-    "Remember",
-    "Keep the offer, people, objections and outcome together in Hindsight.",
-  ],
-  [
-    "Recall",
-    "Find earlier deals in the same industry against the same competitor.",
-  ],
-  [
-    "Advise",
-    "Compare the terms buyers accepted with the reasons others walked away.",
-  ],
-  [
-    "Learn",
-    "Record the close. The next rep can see the lesson alongside the evidence.",
-  ],
-];
 const uses = [
   ["Deal strategy", "What term would make this price work for both sides?"],
   ["Discounts", "Which offer won the deal with the smallest reduction?"],
@@ -240,18 +223,6 @@ export default function Home() {
           scrub: true,
         },
       });
-      gsap.from(q(".sequence > div"), {
-        opacity: 0,
-        y: 22,
-        stagger: 0.22,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: q(".sequence")[0],
-          start: "top 90%",
-          end: "bottom 80%",
-          scrub: 0.4,
-        },
-      });
       q(".handover>div,.annotations p").forEach((el) =>
         gsap.from(el, {
           opacity: 0,
@@ -270,7 +241,14 @@ export default function Home() {
         }),
       );
     }, scope);
-    return () => ctx.revert();
+    let mounted = true;
+    document.fonts.ready.then(() => {
+      if (mounted) ScrollTrigger.refresh();
+    });
+    return () => {
+      mounted = false;
+      ctx.revert();
+    };
   }, []);
   return (
     <main className="story" ref={scope}>
@@ -293,7 +271,7 @@ export default function Home() {
             negotiation.
           </p>
           <div className="actions" data-sub>
-            <a className="cta" href="/demo?role=rep#step-1">
+            <a className="cta" href="#how">
               Story mode <ArrowRight size={17} />
             </a>
             <a className="cta outline" href="/login">
@@ -330,20 +308,7 @@ export default function Home() {
           </div>
         </div>
       </Chapter>
-      <Chapter title="How it works" id="how">
-        <h2>From one conversation to the next.</h2>
-        <div className="sequence">
-          {steps.map(([title, text]) => (
-            <div key={title}>
-              <h3>
-                {title}
-                {title !== "Learn" && <ArrowRight size={22} />}
-              </h3>
-              <p>{text}</p>
-            </div>
-          ))}
-        </div>
-      </Chapter>
+      <DealStory />
       <section className="ink" id="memory">
         <Chapter title="Hindsight memory">
           <div className="spread">
@@ -433,7 +398,7 @@ export default function Home() {
           <br />
           to your next call.
         </h2>
-        <a className="cta" href="/demo?role=rep#step-1">
+        <a className="cta" href="#how">
           Story mode <ArrowRight size={16} />
         </a>
         <div className="footlinks">

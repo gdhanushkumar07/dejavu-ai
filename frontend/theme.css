@@ -10,13 +10,16 @@
   --forest: #113e34;
   --forest-ink: #0c2e27;
   --paper: #fbfaf3;
-  --lime: #baf35b;
-  --pistachio: #d8f5ac;
+  --action-green: #214f3d;
+  --action-text: #ffffff;
+  --sage-panel: #e6eee3;
+  --sage-ink: #233d30;
+  --pistachio: #d9e8d7;
   --on-forest: #c0d8cc;
   --rule-on-forest: #ffffff30;
   color-scheme: light;
-  --bg-primary: #f8f7ef;   /* Tripzy: warm ivory canvas */
-  --bg-secondary: #eeeee4;
+  --bg-primary: oklch(0.9892 0.0054 117.9205);   /* Tripzy: warm ivory canvas */
+  --bg-secondary: oklch(0.965 0.005 118);
   --bg-tertiary: #e6e2d8;
   --bg-elevated: rgba(250,250,250,0.82);
   --bg-card: #ffffff;
@@ -30,7 +33,7 @@
   --border-primary: #d9dfd4;
   --border-secondary: #eeebe3;
   --border-faint: rgba(0,0,0,0.06);
-  --accent: #17604b;        /* Tripzy forest */
+  --accent: oklch(0.4479 0.1083 151.3277);        /* Tripzy forest */
   --accent-text: #ffffff;
 
   /* ── Extended semantic tokens (appearance platform) ──────────────
@@ -40,7 +43,7 @@
      [data-scheme]; status/shadow/inverse stay scheme-independent. */
   --accent-on: var(--accent);       /* accent as text/icon/border on a surface */
   --accent-hover: #104635;          /* hover state of an accent fill */
-  --accent-subtle: #e2eedc;         /* soft sage (chips, selected) */
+  --accent-subtle: oklch(0.9819 0.0181 155.8263);         /* soft sage (chips, selected) */
   --tz-coral: #c97a46;              /* Tripzy restrained warm orange (#D98955, deepened for text contrast) */
   --tz-coral-soft: #f6e8dc;
   --tz-sun: #d98955;

@@ -690,3 +690,17 @@ pre {
     display: none;
   }
 }
+
+.account-history {
+  margin: 0 0 20px;
+}
+.account-history button {
+  border: 1px solid var(--border-primary);
+  padding: 8px 14px;
+  margin: 0 5px 5px 0;
+  border-radius: 24px;
+}
+.account-history button[aria-pressed="true"] {
+  color: var(--action-text);
+  background: var(--action-green);
+}

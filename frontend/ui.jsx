@@ -66,7 +66,14 @@ export function Evidence({ memories = [], pending = false, mode = true }) {
         memories.map((m) => (
           <details key={m.deal_id}>
             <summary>
-              <small>{m.deal_id}</small>
+              <small>
+                {m.deal_id}{" "}
+                {/outcome: won|· won ·/i.test(m.text)
+                  ? " · Won"
+                  : /outcome: lost|· lost ·/i.test(m.text)
+                    ? " · Lost"
+                    : ""}
+              </small>
               <strong>
                 {m.text
                   .split("\n")[0]

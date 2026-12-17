@@ -75,7 +75,7 @@ export function DemoAccess({ children }) {
   );
 }
 
-export function Guide({ step, profile, exit }) {
+export function Guide({ step, profile, exit, needsAction }) {
   const current = tour[step];
   return (
     <section className="guide" aria-label="Demo controls">
@@ -93,23 +93,39 @@ export function Guide({ step, profile, exit }) {
       </div>
       <div className="guide-actions">
         {step > 0 && <a href={"#step-" + step}>Back</a>}
-        <a
-          className="launch"
-          href={
-            current
+        {needsAction ? (
+          <button className="launch" type="submit" form="deal-request">
+            {
+              [
+                "Prepare briefing",
+                "Get general advice",
+                "Compare wins",
+                "Assess risk",
+                "Review and save",
+                "Refresh advice",
+              ][step]
+            }{" "}
+            <ArrowRight size={15} />
+          </button>
+        ) : (
+          <a
+            className="launch"
+            href={
+              current
+                ? step === tour.length - 1
+                  ? "#overview"
+                  : "#step-" + (step + 2)
+                : "#step-1"
+            }
+          >
+            {current
               ? step === tour.length - 1
-                ? "#overview"
-                : "#step-" + (step + 2)
-              : "#step-1"
-          }
-        >
-          {current
-            ? step === tour.length - 1
-              ? "Finish"
-              : "Next"
-            : "Story mode"}
-          <ArrowRight size={15} />
-        </a>
+                ? "Finish"
+                : "Next"
+              : "Story mode"}
+            <ArrowRight size={15} />
+          </a>
+        )}
         <button onClick={exit} aria-label="Exit demo">
           <X size={18} />
         </button>

@@ -17,10 +17,10 @@
   padding: 110px 6vw 80px;
 }
 .demo-art {
-  background: var(--forest-ink);
+  background: var(--sage-panel);
   isolation: isolate;
   overflow: hidden;
-  color: var(--paper);
+  color: var(--sage-ink);
 }
 .demo-art:before {
   content: "";
@@ -28,8 +28,8 @@
   inset: -20%;
   z-index: -1;
   background-image:
-    linear-gradient(#d3ffa31f 1px, transparent 1px),
-    linear-gradient(90deg, #d3ffa31f 1px, transparent 1px);
+    linear-gradient(#214f3d19 1px, transparent 1px),
+    linear-gradient(90deg, #214f3d19 1px, transparent 1px);
   background-size: 56px 56px;
   transform: skewY(12deg);
   mask-image: linear-gradient(transparent, black 28%, transparent 85%);
@@ -48,12 +48,12 @@
 .demo-art .wordmark svg,
 .demo-access .launch,
 .guide .launch {
-  background: var(--lime);
-  color: var(--forest-ink);
+  background: var(--action-green);
+  color: var(--action-text);
 }
 .demo-art .tz-kicker,
 .demo-art em {
-  color: var(--lime);
+  color: var(--action-green);
 }
 .demo-art h1 {
   font-size: clamp(44px, 4.7vw, 85px);
@@ -149,15 +149,15 @@
   gap: 16px;
 }
 .guide {
-  background: var(--forest);
-  color: var(--paper);
+  background: var(--sage-panel);
+  color: var(--sage-ink);
   padding: 20px 24px;
   margin: 0 0 26px;
   border-radius: 16px;
   justify-content: space-between;
 }
 .guide small {
-  color: var(--lime);
+  color: var(--action-green);
 }
 .guide h3 {
   margin: 6px 0;
@@ -230,5 +230,5 @@
 }
 .guide-actions button:focus-visible,
 .demo-art a:focus-visible {
-  outline-color: var(--lime);
+  outline-color: var(--action-green);
 }
