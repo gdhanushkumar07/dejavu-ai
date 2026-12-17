@@ -1,21 +1,81 @@
 # Dejavu AI
 
-Dejavu AI recommends sales concessions using comparable synthetic deals retained in the Hindsight sales-team bank. Each seed deal has a stable document ID and industry, competitor, outcome, account and deal tags. Advice uses recalled source text, checks citations against retrieved document IDs, and returns the cited evidence. Set memory_on to false for generic advice.
+Dejavu AI helps a sales rep take over an account, examine a discount request, identify risks and pass lessons to the next rep. FastAPI retrieves evidence from Hindsight Cloud. Groq returns a structured recommendation with deal IDs. The React workspace shows the source notes behind the answer.
 
-From the repository root, create a Python 3.12 virtual environment, then run the following commands with it active. Copy .env.example to .env and fill both API keys before the live checks.
+![Deal Advisor showing the Acme recommendation and recalled evidence](docs/advisor.png)
+
+## Run locally
+
+Use Python 3.12, Node 24.12 or later, and npm. From the repository root, prepare the environment once.
 
 ```sh
-pip install -r requirements.txt
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
 npm ci --prefix frontend
-python scripts/hello_memory.py
-python -m backend.llm
-python data/generate_deals.py
-python scripts/seed.py
-uvicorn backend.main:app --port 8011
+npm install --global firebase-tools@16
+cp -n .env.example .env
 ```
 
-Run `npm run dev --prefix frontend` in a second terminal and open the Vite URL. The dev server proxies /api to FastAPI on port 8011. Production hosting needs the same proxy or an equivalent reverse proxy.
+Enter HINDSIGHT_API_KEY and GROQ_API_KEY in the root .env. Use a Hindsight Cloud key with bank access. Leave the default endpoint and sales-team bank for the demo, or choose an empty bank for a fresh learning loop. Python reads these settings with python-dotenv. Keep .env local.
 
-The workspace starts at Deal Advisor with Priya’s inherited Acme Payments account. Accounts recalls the tagged handover. Risk Intelligence compares engagement and pricing with retained losses. Close & Learn retains a stable document ID, the submitted outcome and a generated lesson. Subsequent matching recommendations retrieve close lessons alongside earlier deals. Memory Explorer shows the source records for each answer in the browser session.
+### Three commands
 
-For an already seeded bank, `python scripts/seed.py --handover-only` refreshes the demo account. The golden Acme request can use a labeled snapshot from backend/cache/demo.json if a provider fails. All amounts and outcomes are synthetic.
+Run the first command in one terminal. Run the second in another, then run the third there after seeding finishes.
+
+```sh
+.venv/bin/uvicorn backend.main:app --port 8011
+.venv/bin/python scripts/seed.py
+firebase emulators:exec --config frontend/firebase.json --only auth --project demo-dejavu "npm run dev --prefix frontend"
+```
+
+Open the printed Vite address, normally http://localhost:5173. Choose Get started and create a disposable local account. In development, missing Firebase config selects the local Auth emulator. Emulator accounts are temporary. Vite forwards /api requests to FastAPI. Visit http://127.0.0.1:8011/docs to inspect the API or GET /health to check the process.
+
+Seeding writes 45 synthetic deals and a separate Acme handover with stable document IDs. For an existing seeded bank, use `--handover-only` to refresh just the handover. Seeding leaves previously closed deals in place.
+
+## Demo
+
+1. In Accounts, prepare the Acme Payments brief. Priya needs to follow up on Rahul’s June price review and the CFO’s security concern.
+2. In Deal Advisor, use fintech, $60,000, Nimbus and a 20% ask. Run once with memory OFF and again with memory ON. Expand the supporting records and compare both answers in Memory Explorer.
+3. In Risk Intelligence, enter one contact and leave the economic buyer unchecked. Review the cited losses and next action.
+4. In Close & Learn, record Orbit Finance as a fintech loss to Nimbus at 19% with one contact. Enter the reason, save and read the retained lesson. Repeat the Acme request with memory ON. Inspect the new source record. A bank with an earlier Orbit close can already cite it before this step.
+5. Open Overview for session activity and the simulated backtest. The public comparison uses saved synthetic examples. The workspace labels cached Acme responses when live advice fails.
+
+## How Hindsight memory works
+
+The shared **sales-team** bank holds one text document per historical deal. The document includes account, rep, amount, stakeholders, objections, promises, discount, concessions, outcome, reason and call notes. Each seed document uses its deal ID. A close uses a submission UUID and stores the reported facts, outcome, reason and generated lesson together. The handover has a separate ACME-HANDOVER document ID.
+
+- **Tags** include industry:fintech, competitor:nimbus, outcome:won, account:finwave and deal:D-0001. New closes add record:close. The Acme note uses account:acme-payments and record:handover.
+- **POST /brief** recalls by account tag and summarizes contacts, concerns, preferences and follow-ups. **POST /risk** compares engagement and pricing with recalled industry losses.
+- **POST /advise with memory ON** recalls by industry and optional competitor using all_strict. A second query retrieves matching close lessons. The backend groups facts by document ID, prefers source chunks, and rejects unrecognized citations. It requires a matching close citation when available. The evidence panel shows cited records. With fewer than three citations confidence is low.
+- **Memory OFF** bypasses both recalls. The model gives general advice with zero citations. **POST /close** retains a lesson so later requests can retrieve it across sessions. Session activity itself lives in the browser’s current React state.
+- **Recall instead of reflect** keeps the retrieved source documents inspectable and leaves the recommendation to one JSON prompt. Invalid responses trigger one primary retry and a fallback model. The exact Acme request has separate ON and OFF snapshots in backend/cache/demo.json.
+
+## Holdout backtest
+
+**Simulated on synthetic data. Illustrative, not causal.**
+
+Run `.venv/bin/python scripts/backtest.py` against the seeded bank. The script calls the live advice orchestrator for each of 15 holdouts with a fixed 20% ask. It passes account, industry, size, competitor and objections. It withholds final discounts, outcomes, concessions, notes and reasons, and rejects holdout citations. It writes [per-deal results](docs/backtest.json). Rebuild the UI after refreshing this file for a production release.
+
+| Recorded comparison | Result |
+|---|---:|
+| Wins where the entire recommended band was below the actual discount | 3 of 7 |
+| Losses where the band lay entirely outside the observed loss interquartile range of 4.75–9.25% | 6 of 8 |
+| Mean actual discount minus band maximum on wins, including negative differences | 0.0 percentage points |
+
+The loss range is descriptive and calculated after inference. A recommendation above that range also counts as outside it. The sample shows no average reduction across wins. Outcomes under alternative offers are unknown. The holdouts cover audit, follow-up and unrelated cases. All Nimbus pattern deals are in the seed set. Results vary with model outputs and prior closes.
+
+## Verification and hosting
+
+Run `.venv/bin/python -m pytest -q` for offline tests and `npm run build --prefix frontend` for the production bundle. The tests use provider doubles and recorded synthetic evidence. The backtest and live demo require working provider accounts.
+
+For Vercel, set frontend as the project root, allow access to source files outside that directory for the demo data and chart, and build with Vite. frontend/vercel.json handles /login, /signup and /app deep links. Route /api to FastAPI through a same-origin proxy that removes the prefix, or set VITE_API_BASE to a deployed API origin configured to allow the frontend origin. The local Vite proxy runs only during development.
+
+Configure a Dejavu Firebase web app with email/password and Google enabled. Set VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID and VITE_FIREBASE_APP_ID in the frontend build environment. These are Firebase web configuration fields. Keep all server keys out of Vite. Authorize the deployed domain, configure the OAuth handler and test popup and redirect sign-in. Production builds without configuration show a setup message. See [Google sign-in](https://firebase.google.com/docs/auth/web/google-signin) and [redirect configuration](https://firebase.google.com/docs/auth/web/redirect-best-practices).
+
+## Limitations and credits
+
+Firebase guards the browser workspace. FastAPI currently has shared, unauthenticated endpoints and a single bank. Keep the API private or behind an authenticated gateway. Use synthetic data only. LLM summaries can misinterpret an association as a cause. Check the original notes before acting.
+
+Project by [gdhanushkumar07](https://github.com/gdhanushkumar07). [Repository](https://github.com/gdhanushkumar07/dejavu-ai) · [Project plan](PROJECT_PLAN.md) · [Synthetic patterns](data/PATTERNS.md).
+
+Public layout, motion, theme and Firebase flow adapted from [Tripzy](https://github.com/gdhanushkumar07/Tripzy). Photos from Tripzy’s WebP assets include [Amber Fort by Jakub Hałun](https://commons.wikimedia.org/wiki/File:20191219_Fort_Amber,_Amer,_Jaipur_0955_9481.jpg) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and [Jal Mahal by A.Savin](https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg) under the [Free Art License](https://artlibre.org/licence/lal/en/).

@@ -1,0 +1,194 @@
+{
+  "label": "Simulated on synthetic data. Illustrative, not causal.",
+  "ask": 20,
+  "summary": {
+    "wins": 7,
+    "losses": 8,
+    "below": 3,
+    "loss_range": [
+      4.75,
+      9.25
+    ],
+    "avoided": 6,
+    "mean_points": 0.0
+  },
+  "rows": [
+    {
+      "low": 7.0,
+      "high": 7.0,
+      "cited": [
+        "D-0024",
+        "D-0018",
+        "D-0030"
+      ],
+      "deal_id": "D-0020",
+      "actual": 5,
+      "outcome": "won"
+    },
+    {
+      "low": 7.0,
+      "high": 7.0,
+      "cited": [
+        "D-0024",
+        "D-0018",
+        "D-0027"
+      ],
+      "deal_id": "D-0022",
+      "actual": 5,
+      "outcome": "lost"
+    },
+    {
+      "low": 11.0,
+      "high": 11.0,
+      "cited": [
+        "D-0031",
+        "D-0023"
+      ],
+      "deal_id": "D-0025",
+      "actual": 7,
+      "outcome": "lost"
+    },
+    {
+      "low": 10.0,
+      "high": 12.0,
+      "cited": [
+        "D-0031",
+        "D-0023"
+      ],
+      "deal_id": "D-0028",
+      "actual": 4,
+      "outcome": "lost"
+    },
+    {
+      "low": 11.0,
+      "high": 11.0,
+      "cited": [
+        "D-0023",
+        "D-0031"
+      ],
+      "deal_id": "D-0029",
+      "actual": 7,
+      "outcome": "won"
+    },
+    {
+      "low": 11.0,
+      "high": 11.0,
+      "cited": [
+        "D-0023",
+        "D-0031"
+      ],
+      "deal_id": "D-0032",
+      "actual": 9,
+      "outcome": "won"
+    },
+    {
+      "low": 11.0,
+      "high": 11.0,
+      "cited": [
+        "D-0051",
+        "D-0013"
+      ],
+      "deal_id": "D-0034",
+      "actual": 4,
+      "outcome": "lost"
+    },
+    {
+      "low": 4.0,
+      "high": 4.0,
+      "cited": [
+        "D-0049",
+        "D-0044",
+        "D-0060",
+        "D-0047"
+      ],
+      "deal_id": "D-0036",
+      "actual": 11,
+      "outcome": "won"
+    },
+    {
+      "low": 9.0,
+      "high": 9.0,
+      "cited": [
+        "D-0055",
+        "D-0052",
+        "D-0040",
+        "D-0012"
+      ],
+      "deal_id": "D-0039",
+      "actual": 11,
+      "outcome": "lost"
+    },
+    {
+      "low": 9.0,
+      "high": 9.0,
+      "cited": [
+        "D-0055",
+        "D-0040",
+        "D-0012"
+      ],
+      "deal_id": "D-0041",
+      "actual": 10,
+      "outcome": "won"
+    },
+    {
+      "low": 0.0,
+      "high": 0.0,
+      "cited": [
+        "D-0035",
+        "D-0015",
+        "D-0045"
+      ],
+      "deal_id": "D-0043",
+      "actual": 9,
+      "outcome": "lost"
+    },
+    {
+      "low": 9.0,
+      "high": 9.0,
+      "cited": [
+        "D-0055",
+        "D-0012",
+        "D-0040",
+        "D-0052",
+        "D-0011"
+      ],
+      "deal_id": "D-0046",
+      "actual": 12,
+      "outcome": "won"
+    },
+    {
+      "low": 11.0,
+      "high": 11.0,
+      "cited": [
+        "D-0051",
+        "D-0013"
+      ],
+      "deal_id": "D-0050",
+      "actual": 8,
+      "outcome": "lost"
+    },
+    {
+      "low": 10.0,
+      "high": 10.0,
+      "cited": [
+        "D-0015",
+        "D-0045",
+        "D-0035"
+      ],
+      "deal_id": "D-0054",
+      "actual": 10,
+      "outcome": "lost"
+    },
+    {
+      "low": 16.0,
+      "high": 16.0,
+      "cited": [
+        "D-0058",
+        "D-0016"
+      ],
+      "deal_id": "D-0059",
+      "actual": 13,
+      "outcome": "won"
+    }
+  ]
+}
