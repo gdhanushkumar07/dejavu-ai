@@ -140,8 +140,10 @@ main {
 .bar strong {
   color: var(--text-primary);
 }
-.theme {
+.tour-pill {
   margin-left: auto;
+}
+.theme {
   padding: 8px;
   border-radius: 50%;
   display: grid;

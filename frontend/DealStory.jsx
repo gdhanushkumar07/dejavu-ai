@@ -293,7 +293,7 @@ export default function DealStory() {
             </button>
           )}
         </div>
-        <a href="/demo?role=rep">Skip story and enter interactive demo →</a>
+        <a href="/demo?role=rep&tour=1">Skip story and enter interactive demo →</a>
       </div>
       <div className="story-scenes">
         {scenes.map((s, i) => (
@@ -314,7 +314,7 @@ export default function DealStory() {
             />
             {i === scenes.length - 1 && (
               <div className="story-end-actions">
-                <a className="cta" href="/demo?role=rep">
+                <a className="cta" href="/demo?role=rep&tour=1">
                   Explore the interactive demo <ArrowRight size={16} />
                 </a>
                 <button

@@ -29,7 +29,7 @@ import { Evidence, Field, Segmented, useDarkMode } from "./ui";
 import Home from "./Home";
 import Backtest from "./Backtest";
 import { post } from "./api";
-import { DemoAccess, Guide } from "./Demo";
+import { DemoAccess, Guide, SpotlightTour, spotlightSteps } from "./Demo";
 import { roles, tour } from "./sampleDeals";
 const Access = React.lazy(() => import("./Auth"));
 const preview = location.pathname === "/demo";
@@ -192,9 +192,12 @@ function Answer({ record }) {
 
 function App({ user, logout }) {
   const [progress, setProgress] = useState(readProgress);
+  const initialTour = new URLSearchParams(location.search).get("tour") === "1";
   const [welcome, setWelcome] = useState(
-    () => profile && !progress.seen && !location.hash,
+    () => profile && !progress.seen && !location.hash && !initialTour,
   );
+  const [tourOpen, setTourOpen] = useState(initialTour);
+  const [tourStep, setTourStep] = useState(() => Math.max(0, readStep()));
   const [inspected, setInspected] = useState(false);
   const [searched, setSearched] = useState(null);
   const [step, setStep] = useState(readStep);
@@ -224,6 +227,9 @@ function App({ user, logout }) {
     [confirmClose, setConfirmClose] = useState(false);
   const [mobileNav, setMobileNav] = useState(false);
   const surface = useRef(null);
+  useEffect(() => {
+    if (initialTour && profile && step < 0) navigate(0);
+  }, []);
   useEffect(() => {
     if (profile)
       try {
@@ -299,6 +305,22 @@ function App({ user, logout }) {
     setProgress((p) => ({ ...p, seen: true, current: index }));
     location.hash = "step-" + (index + 1);
   }
+  function handleTourStep(nextIndex) {
+    setTourStep(nextIndex);
+    if (profile) navigate(nextIndex);
+    else go(spotlightSteps[nextIndex].page);
+  }
+  function openSpotlight() {
+    setWelcome(false);
+    const matching = Math.max(
+      0,
+      step >= 0
+        ? step
+        : spotlightSteps.findIndex((s) => s.page === page),
+    );
+    handleTourStep(matching);
+    setTourOpen(true);
+  }
   function restart() {
     const next = freshProgress();
     setProgress(next);
@@ -319,6 +341,8 @@ function App({ user, logout }) {
       objections: "",
     }));
     submission.current = next.submission;
+    setTourStep(0);
+    setTourOpen(true);
     navigate(0);
   }
   function independent() {
@@ -475,7 +499,7 @@ function App({ user, logout }) {
           </span>
         </a>
         <div className="side-label">Workspace</div>
-        <nav>
+        <nav data-tour="nav">
           {pages.map(([name, Icon]) => (
             <a
               key={name}
@@ -511,6 +535,13 @@ function App({ user, logout }) {
           </button>
           <BriefcaseBusiness size={16} /> Sales workspace{" "}
           <ChevronRight size={14} /> <strong>{page}</strong>
+          <button
+            type="button"
+            className="tour-pill"
+            onClick={openSpotlight}
+          >
+            Story tour
+          </button>
           <button
             className="theme"
             onClick={toggleDark}
@@ -555,6 +586,7 @@ function App({ user, logout }) {
                 navigate={navigate}
                 leave={independent}
                 restart={restart}
+                openTour={openSpotlight}
                 finish={complete}
                 busy={!!busy}
                 ready={canContinue}
@@ -564,7 +596,7 @@ function App({ user, logout }) {
             <div className="columns">
               <div>
                 {page === "Accounts" && (
-                  <div className="account-history">
+                  <div className="account-history" data-tour="account-card">
                     <h3>Account opportunities</h3>
                     {deal.account === initialDeal.account && (
                       <>
@@ -727,7 +759,7 @@ function App({ user, logout }) {
                       </label>
                     )}
                     {route === "advise" && (
-                      <div className="memory-control">
+                      <div className="memory-control" data-tour="memory-control">
                         <Layers3 size={19} />
                         <div>
                           <strong>Hindsight memory</strong>
@@ -925,7 +957,7 @@ function App({ user, logout }) {
             </section>
           )}
           {page === "Memory Explorer" && profile && (
-            <section className="activity">
+            <section className="activity" data-tour="memory-explorer">
               <h2>Your retained lessons</h2>
               <p>
                 {progress.retained
@@ -967,7 +999,7 @@ function App({ user, logout }) {
               </section>
             )}
           {page === "Memory Explorer" && (
-            <div className="columns">
+            <div className="columns" data-tour={profile ? undefined : "memory-explorer"}>
               <section className="activity">
                 <h2>Answer history</h2>
                 {observed.length === 0 ? (
@@ -1062,6 +1094,23 @@ function App({ user, logout }) {
           )}
         </div>
       </main>
+      <SpotlightTour
+        open={tourOpen}
+        step={tourStep}
+        onStep={handleTourStep}
+        onClose={() => setTourOpen(false)}
+        onFinish={() => {
+          setTourOpen(false);
+          if (profile) {
+            setProgress((p) => ({
+              ...p,
+              done: [...new Set([...p.done, 0, 1, 2, 3, 4, 5, 6])],
+              finished: true,
+            }));
+            go("Overview");
+          }
+        }}
+      />
     </div>
   );
 }

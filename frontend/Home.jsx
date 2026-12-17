@@ -141,7 +141,7 @@ function PublicNav() {
         ))}
         <a href="/login">Sign in / Get started</a>
       </div>
-      <a className="cta" href="/demo?role=rep">
+      <a className="cta" href="/demo?role=rep&tour=1">
         Interactive demo
       </a>
       <button
@@ -271,7 +271,7 @@ export default function Home() {
             Try the Acme demo without an account.
           </p>
           <div className="actions" data-sub>
-            <a className="cta" href="/demo?role=rep">
+            <a className="cta" href="/demo?role=rep&tour=1">
               Explore interactive demo <ArrowRight size={17} />
             </a>
             <a className="cta outline" href="/login">
@@ -398,7 +398,7 @@ export default function Home() {
           <br />
           to your next call.
         </h2>
-        <a className="cta" href="/demo?role=rep">
+        <a className="cta" href="/demo?role=rep&tour=1">
           Explore interactive demo <ArrowRight size={16} />
         </a>
         <div className="footlinks">
