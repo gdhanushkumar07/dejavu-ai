@@ -704,3 +704,21 @@ pre {
   color: var(--action-text);
   background: var(--action-green);
 }
+
+.ledger {
+  background: var(--sage-panel);
+  color: var(--sage-ink);
+}
+.ledger::before {
+  display: none;
+}
+.ledger p,
+.ledger small,
+.ledger-icon {
+  color: var(--action-green);
+}
+.activity .entry small {
+  display: block;
+  white-space: normal;
+  line-height: 1.45;
+}

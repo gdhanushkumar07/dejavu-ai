@@ -127,6 +127,12 @@ export default function Access({ children }) {
     return <p role="status">Checking your session…</p>;
   return (
     <DemoAccess>
+      {!auth && (
+        <p>
+          Account sign-in is unavailable on this deployment. Choose a demo
+          account above to continue.
+        </p>
+      )}
       {auth && (
         <details className="account-form">
           <summary>

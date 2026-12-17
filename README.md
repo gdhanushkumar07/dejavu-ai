@@ -73,7 +73,7 @@ Live backend health check: [`https://dejavu-ai-6br4.onrender.com/health`](https:
 
 ## Try the Demo (Zero Setup)
 
-Choose **Story mode** on the homepage for a 7-step walkthrough, or open **Demo accounts** to explore as a sales rep, manager, finance lead, or account lead. Each demo runs on synthetic data with browser-side rules and session storage (click **Exit demo** to reset).
+Choose **Explore interactive demo** and **Start guided demo** to follow Priya through Acme’s handover, advice, a memory comparison and a confirmed close. The role picker also offers independent exploration. All requests use FastAPI. Guided closes write to the separate `<BANK_ID>-walkthrough` bank with a per-session tag. Memory Explorer searches those tagged records. Only progress flags and random identifiers are stored in session storage. Reloading clears displayed answers, which you can request again. Restarting opens a fresh demo session.
 
 ```sh
 npm ci --prefix frontend

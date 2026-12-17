@@ -110,3 +110,26 @@ def test_holdout_blinding(monkeypatch):
     assert band("9% – 11%") == (9, 11)
     with pytest.raises(ValueError):
         band("20-10%")
+
+
+def test_demo_close_isolated_from_team_and_other_sessions(monkeypatch):
+    from uuid import uuid4
+
+    memory = MagicMock()
+    monkeypatch.setattr(orchestrator, "connect", lambda: (memory, "sales-team"))
+    answer_with(monkeypatch, {"lesson": "Meet the budget owner."})
+    payload = dict(account="Orbit Finance", industry="fintech", competitor="Nimbus", outcome="lost",
+                   discount_pct=19, num_contacts=1, reason="Only one contact", submission_id=str(uuid4()))
+    session = str(uuid4())
+    def save(session_id):
+        response = client.post("/demo/close", json=payload, headers={"X-Demo-Session": session_id})
+        assert response.status_code == 200
+        args, kwargs = memory.retain.call_args
+        assert args[0] == "sales-team-walkthrough"
+        assert f"session:{session_id}" in kwargs["tags"]
+        return response.json()["deal_id"]
+
+    first = save(session)
+    assert first == save(session)
+    assert first != save(str(uuid4()))
+    assert client.post("/demo/close", json=payload).status_code == 422

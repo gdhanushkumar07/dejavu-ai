@@ -22,7 +22,7 @@ import DealStory from "./DealStory";
 gsap.registerPlugin(ScrollTrigger);
 const links = [
   ["#product", "Product"],
-  ["#how", "How it works"],
+  ["#how", "Story mode"],
   ["#memory", "Memory"],
   ["#uses", "Use cases"],
 ];
@@ -139,10 +139,10 @@ function PublicNav() {
             {label}
           </a>
         ))}
-        <a href="/login">Demo accounts</a>
+        <a href="/login">Sign in / Get started</a>
       </div>
-      <a className="cta" href="#how">
-        Story mode
+      <a className="cta" href="/demo?role=rep">
+        Interactive demo
       </a>
       <button
         className="hamburger"
@@ -267,15 +267,15 @@ export default function Home() {
             )}
           </h1>
           <p data-sub>
-            Bring past wins, lost deals and customer promises into your next
-            negotiation.
+            Help Priya answer a 20% discount request using past wins and losses.
+            Try the Acme demo without an account.
           </p>
           <div className="actions" data-sub>
-            <a className="cta" href="#how">
-              Story mode <ArrowRight size={17} />
+            <a className="cta" href="/demo?role=rep">
+              Explore interactive demo <ArrowRight size={17} />
             </a>
             <a className="cta outline" href="/login">
-              Choose a demo account
+              Sign in / Get started
             </a>
           </div>
         </div>
@@ -398,8 +398,8 @@ export default function Home() {
           <br />
           to your next call.
         </h2>
-        <a className="cta" href="#how">
-          Story mode <ArrowRight size={16} />
+        <a className="cta" href="/demo?role=rep">
+          Explore interactive demo <ArrowRight size={16} />
         </a>
         <div className="footlinks">
           <Brand />
@@ -408,7 +408,7 @@ export default function Home() {
               {label}
             </a>
           ))}
-          <a href="/login">Demo accounts</a>
+          <a href="/login">Sign in / Get started</a>
         </div>
       </footer>
     </main>
