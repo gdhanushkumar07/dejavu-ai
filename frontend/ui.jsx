@@ -38,9 +38,20 @@ export function Field({ label, ...props }) {
     </label>
   );
 }
+function formatMemory(text) {
+  return text
+    .split("\n")
+    .slice(1)
+    .filter((line) => {
+      const idx = line.indexOf(":");
+      return idx === -1 ? line.trim() !== "" : line.slice(idx + 1).trim() !== "";
+    })
+    .join("\n");
+}
+
 export function Evidence({ memories = [], pending = false, mode = true }) {
   return (
-    <section className="evidence">
+    <section className="evidence" data-tour="evidence-panel">
       <header>
         <Layers3 size={20} />
         <span>Memory panel</span>
@@ -82,7 +93,7 @@ export function Evidence({ memories = [], pending = false, mode = true }) {
               </strong>
               <ArrowUpRight size={15} />
             </summary>
-            <pre>{m.text}</pre>
+            <pre>{formatMemory(m.text)}</pre>
           </details>
         ))
       )}

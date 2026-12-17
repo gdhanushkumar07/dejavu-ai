@@ -899,7 +899,7 @@ function App({ user, logout }) {
                     {route === "close" ? closing.competitor : deal.competitor}
                   </p>
                 </div>
-                {step === 3 && (
+                {step === 3 && !tourOpen && (
                   <div className="evidence-guide">
                     <small>How to read this evidence</small>
                     <p>
@@ -909,7 +909,7 @@ function App({ user, logout }) {
                     </p>
                   </div>
                 )}
-                {step === 3 && latest && (
+                {step === 3 && !tourOpen && latest && (
                   <button
                     onClick={() =>
                       document

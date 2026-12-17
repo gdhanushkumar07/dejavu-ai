@@ -90,43 +90,43 @@ export const spotlightSteps = [
     page: "Overview",
     selector: '[data-tour="nav"]',
     title: "Workspace navigation",
-    body: "Use these six rooms to inspect accounts, generate deal advice, check risk, record closes, and explore Hindsight memory. Click Next to open Acme Payments.",
+    body: "Six rooms cover the full workflow: Overview, Accounts, Deal Advisor, Risk Intelligence, Close & Learn, and Memory Explorer.",
   },
   {
     page: "Accounts",
     selector: '[data-tour="account-card"]',
     title: "Sample account · Acme Payments",
-    body: "Priya inherited a $60,000 deal vs. Nimbus with a 20% discount ask and an open CFO security concern. Click 'Ask Dejavu for advice' inside the highlight or click Next.",
+    body: "Priya inherited a $60,000 fintech deal vs. Nimbus with a 20% discount ask and an open CFO security concern. Click 'Ask Dejavu for advice'.",
   },
   {
     page: "Deal Advisor",
     selector: '[data-tour="advisor-area"]',
     title: "Deal Advisor",
-    body: "Acme's details are pre-filled. Click 'Generate deal recommendation' right inside this highlighted form to call Hindsight and Groq, then click Next.",
+    body: "Acme's request is pre-filled. Click 'Generate deal recommendation' to run Hindsight recall + Groq inference.",
   },
   {
     page: "Deal Advisor",
-    selector: "#supporting-evidence",
+    selector: '[data-tour="evidence-panel"]',
     title: "Supporting deal evidence",
-    body: "Expand any cited deal in the Memory panel to inspect the source notes. Winning precedents show accepted terms; losing precedents warn where discounts failed.",
+    body: "Expand any cited deal here. Winning precedents show accepted terms; losing precedents warn where discounts failed.",
   },
   {
     page: "Deal Advisor",
     selector: "#deal-request",
     title: "Memory ON vs. OFF",
-    body: "Toggle Hindsight memory ON and OFF inside this highlighted form and click 'Generate deal recommendation' each time to compare evidence-backed vs. generic advice.",
+    body: "Toggle Hindsight memory OFF and generate again to compare generic advice (0 citations) vs. evidence-backed guidance.",
   },
   {
     page: "Close & Learn",
     selector: "#deal-request",
     title: "Close & Learn",
-    body: "Review Orbit Finance's 19% loss and click 'Close deal and save lesson' → 'Confirm & save lesson' to retain it in your isolated walkthrough bank.",
+    body: "Review Orbit Finance's 19% loss and click 'Close deal and save lesson' → 'Confirm & save lesson' to retain it in Hindsight.",
   },
   {
     page: "Memory Explorer",
     selector: '[data-tour="memory-explorer"]',
     title: "Memory Explorer",
-    body: "Click 'Search retained deal memories' to inspect the Orbit Finance lesson in Hindsight and verify what future recommendations can cite.",
+    body: "Click 'Search retained deal memories' to inspect Orbit Finance's stored lesson live from Hindsight.",
   },
 ];
 
@@ -185,7 +185,10 @@ export function SpotlightTour({
       }
     };
     measure();
-    const timer = setInterval(measure, 150);
+    const el = document.querySelector(current.selector);
+    const ro = el && typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    if (ro && el) ro.observe(el);
+    const timer = setInterval(measure, 180);
     const onUpdate = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(measure);
@@ -193,6 +196,7 @@ export function SpotlightTour({
     window.addEventListener("resize", onUpdate);
     window.addEventListener("scroll", onUpdate, { passive: true });
     return () => {
+      ro?.disconnect();
       clearInterval(timer);
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onUpdate);
@@ -221,28 +225,30 @@ export function SpotlightTour({
     if (spaceBelow >= cardH + 20) {
       placement = "below";
       popoverTop = rect.top + rect.height + 14;
-      popoverLeft = Math.max(12, Math.min(vw - cardW - 12, rect.left));
+      popoverLeft = Math.max(16, Math.min(vw - cardW - 16, rect.left));
       arrowPos = Math.max(20, Math.min(cardW - 20, rect.left + rect.width / 2 - popoverLeft));
     } else if (spaceAbove >= cardH + 20) {
       placement = "above";
       popoverTop = rect.top - cardH - 14;
-      popoverLeft = Math.max(12, Math.min(vw - cardW - 12, rect.left));
+      popoverLeft = Math.max(16, Math.min(vw - cardW - 16, rect.left));
       arrowPos = Math.max(20, Math.min(cardW - 20, rect.left + rect.width / 2 - popoverLeft));
-    } else if (spaceRight >= cardW + 24 && vw >= 900) {
+    } else if (spaceRight >= cardW + 32 && vw >= 900) {
       placement = "right";
-      popoverLeft = rect.left + rect.width + 16;
+      popoverLeft = Math.min(vw - cardW - 16, rect.left + rect.width + 16);
       popoverTop = Math.max(16, Math.min(vh - cardH - 16, rect.top + 12));
       arrowPos = Math.max(20, Math.min(cardH - 20, rect.top + 40 - popoverTop));
-    } else if (spaceLeft >= cardW + 24 && vw >= 900) {
+    } else if (spaceLeft >= cardW + 32 && vw >= 900) {
       placement = "left";
-      popoverLeft = rect.left - cardW - 16;
+      popoverLeft = Math.max(16, rect.left - cardW - 16);
       popoverTop = Math.max(16, Math.min(vh - cardH - 16, rect.top + 12));
       arrowPos = Math.max(20, Math.min(cardH - 20, rect.top + 40 - popoverTop));
     } else {
       placement = "floating";
-      popoverTop = vh - cardH - 12;
-      popoverLeft = Math.max(12, vw - cardW - 16);
+      popoverTop = vh - cardH - 16;
+      popoverLeft = Math.max(16, vw - cardW - 16);
     }
+    popoverLeft = Math.max(16, Math.min(vw - cardW - 16, popoverLeft));
+    popoverTop = Math.max(16, Math.min(vh - cardH - 16, popoverTop));
   }
 
   return (
