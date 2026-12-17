@@ -1,5 +1,17 @@
 import React, { useLayoutEffect, useEffect, useRef, useState } from "react";
-import { Layers3, Menu, X, ArrowRight } from "lucide-react";
+import {
+  Layers3,
+  Menu,
+  X,
+  ArrowRight,
+  ArrowDown,
+  Check,
+  Minus,
+  FileText,
+  MessageSquare,
+  CalendarDays,
+  ShieldCheck,
+} from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Evidence, Segmented } from "./ui";
@@ -19,6 +31,90 @@ export function Brand() {
       <Layers3 size={29} />
       Dejavu AI
     </a>
+  );
+}
+
+// Only two cited wins are featured here. The preview below contains all four.
+const featured = ["D-0001", "D-0002"].map((id) =>
+  example.on.memories.find((m) => m.deal_id === id),
+);
+export function DealTrace() {
+  const [active, setActive] = useState(null);
+  return (
+    <figure className="trace" aria-label="Acme Payments sample recommendation">
+      <figcaption>
+        <span className="trace-logo">
+          <Layers3 size={19} />
+        </span>
+        Deal Advisor <small>Sample deal</small>
+      </figcaption>
+      <div className="trace-account">
+        <div>
+          <strong>{example.request.account}</strong>
+          <span>Fintech · $60,000 · vs. Nimbus</span>
+        </div>
+        <div>
+          <strong>{example.request.discount_ask_pct}%</strong>
+          <span>Requested</span>
+        </div>
+      </div>
+      <div className="paths">
+        {featured.map((item, index) => (
+          <button
+            type="button"
+            key={item.deal_id}
+            data-memory
+            aria-pressed={active === index}
+            onClick={() => setActive(active === index ? null : index)}
+          >
+            <span className="win-mark">
+              <Check size={16} />
+            </span>
+            <span>
+              <b>{item.text.split(" at ")[1].split(".")[0]}</b>
+              <small>{item.deal_id} · Won</small>
+            </span>
+            <span>
+              {item.text.match(/discount pct: (\d+)/)[1]}%
+              <small>24 months</small>
+            </span>
+          </button>
+        ))}
+        <svg
+          viewBox="0 0 120 120"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            data-path
+            pathLength="1"
+            d="M0 30 C65 30 40 60 104 60 M0 90 C65 90 40 60 104 60 M104 60 V120"
+          />
+        </svg>
+        <span className="merge">
+          <Layers3 size={21} />
+        </span>
+      </div>
+      <div className="conclusion">
+        <span className="rate">{example.on.answer.discount_band}</span>
+        <div>
+          <small>Recommended discount</small>
+          <strong>With a 24-month commitment</strong>
+        </div>
+      </div>
+      <div className="source-note" aria-live="polite">
+        {active === null ? (
+          <>
+            <FileText size={15} />
+            Showing two of {example.on.memories.length} cited wins
+          </>
+        ) : (
+          featured[active].deal_id +
+          " · " +
+          featured[active].text.split("reason: ")[1].split("\n")[0]
+        )}
+      </div>
+    </figure>
   );
 }
 
@@ -111,10 +207,10 @@ export default function Home() {
       gsap
         .timeline({ defaults: { ease: "power3.out" } })
         .fromTo(
-          q("[data-hero-img]"),
-          { scale: 1.1 },
-          { scale: 1, duration: 2.4 },
-          0,
+          q("[data-memory]"),
+          { opacity: 0, x: -12 },
+          { opacity: 1, x: 0, duration: 0.55, stagger: 0.14 },
+          0.3,
         )
         .fromTo(
           q("[data-line]"),
@@ -122,6 +218,13 @@ export default function Home() {
           { yPercent: 0, duration: 0.95, stagger: 0.11 },
           0.1,
         )
+        .fromTo(
+          q("[data-path]"),
+          { strokeDashoffset: 1 },
+          { strokeDashoffset: 0, duration: 0.8, ease: "power2.out" },
+          0.62,
+        )
+        .from(q(".conclusion"), { opacity: 0, y: 8, duration: 0.5 }, 1)
         .from(
           q("[data-sub]"),
           { opacity: 0, y: 15, duration: 0.75, stagger: 0.1 },
@@ -143,11 +246,10 @@ export default function Home() {
     <main className="story" ref={scope}>
       <PublicNav />
       <section className="opening">
-        <img data-hero-img src="/amber-fort.webp" alt="" />
         <div className="intro">
           <div className="tz-kicker">Sales intelligence that remembers</div>
           <h1>
-            {["Every deal teaches", "something.", "Dejavu remembers."].map(
+            {["Every deal teaches", "something.", "Never lose the lesson."].map(
               (line) => (
                 <span key={line}>
                   <span data-line>{line}</span>
@@ -168,20 +270,7 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <a data-sub className="margin-note" href="#memory">
-          <small>Acme Payments · Sample deal</small>
-          <strong>
-            20% requested → {example.on.answer.discount_band} advised
-          </strong>
-          See the {example.on.memories.length} past wins{" "}
-          <ArrowRight size={14} />
-        </a>
-        <a
-          className="credit"
-          href="https://commons.wikimedia.org/wiki/File:20191219_Fort_Amber,_Amer,_Jaipur_0955_9481.jpg"
-        >
-          Amber Fort · Jakub Hałun · CC BY-SA 4.0
-        </a>
+        <DealTrace />
       </section>
       <Chapter title="The handover" id="product">
         <div className="spread">
@@ -190,16 +279,23 @@ export default function Home() {
             <br />
             <em>what stays?</em>
           </h2>
-          <div>
+          <div className="handover">
             <p>
-              Priya inherits a $60,000 deal. Acme wants 20% off. Its CFO raised
-              a security concern and Rahul promised a June price review.
+              Priya inherits Acme’s $60,000 deal. The pricing request is easy to
+              find. Two earlier conversations change how she should respond.
             </p>
-            <p>
-              Those details can disappear across calls and inboxes. Without
-              them, Priya risks repeating a lost pitch or giving away a discount
-              another rep already learned to negotiate.
-            </p>
+            <div>
+              <MessageSquare />
+              Head of Ops<span>Acme asks for 20% off.</span>
+            </div>
+            <div>
+              <ShieldCheck />
+              Security review<span>The CFO wants to discuss audits.</span>
+            </div>
+            <div>
+              <CalendarDays />
+              Rahul’s promise<span>Follow up on pricing in June.</span>
+            </div>
           </div>
         </div>
       </Chapter>
@@ -208,7 +304,10 @@ export default function Home() {
         <div className="sequence">
           {steps.map(([title, text]) => (
             <div key={title}>
-              <h3>{title}</h3>
+              <h3>
+                {title}
+                {title !== "Learn" && <ArrowRight size={22} />}
+              </h3>
               <p>{text}</p>
             </div>
           ))}
@@ -231,17 +330,27 @@ export default function Home() {
             </div>
             <div className="annotations">
               <p>
-                <small>D-0001 · Finwave · Won</small>9% off with a two-year
-                commitment locked in renewal pricing.
+                <small>
+                  <Check size={15} />
+                  D-0001 · Finwave · Won
+                </small>
+                9% off with a two-year commitment locked in renewal pricing.
               </p>
               <p>
-                <small>D-0010 · Tidebridge · Lost</small>Even at 22% off, the
-                buyer preferred its existing Nimbus banking integration.
+                <small>
+                  <Minus size={15} />
+                  D-0010 · Tidebridge · Lost
+                </small>
+                Even at 22% off, the buyer preferred its existing Nimbus banking
+                integration.
               </p>
               <p>
-                <small>Acme Payments · Handover</small>The Head of Ops relayed
-                the CFO’s audit concern. Ask who should review the security
-                documentation.
+                <small>
+                  <ArrowDown size={15} />
+                  Acme Payments · Handover
+                </small>
+                The Head of Ops relayed the CFO’s audit concern. Ask who should
+                review the security documentation.
               </p>
             </div>
           </div>
@@ -287,6 +396,7 @@ export default function Home() {
         </div>
       </Chapter>
       <footer>
+        <Layers3 className="footer-mark" aria-hidden="true" />
         <h2>
           Bring your last deal
           <br />

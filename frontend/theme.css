@@ -6,23 +6,30 @@
   --shadow-card: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
   --shadow-elevated: 0 4px 16px rgba(0,0,0,0.1);
   --nav-h: 64px;
-  /* Theme colors */
-  --bg-primary: #f7f5ef;   /* Tripzy: warm ivory canvas */
-  --bg-secondary: #efece4;
+  /* Shared deal surfaces and evidence highlights in both themes. */
+  --forest: #113e34;
+  --forest-ink: #0c2e27;
+  --paper: #fbfaf3;
+  --pistachio: #daefb9;
+  --on-forest: #c0d8cc;
+  --rule-on-forest: #ffffff30;
+  color-scheme: light;
+  --bg-primary: #f8f7ef;   /* Tripzy: warm ivory canvas */
+  --bg-secondary: #eeeee4;
   --bg-tertiary: #e6e2d8;
   --bg-elevated: rgba(250,250,250,0.82);
   --bg-card: #ffffff;
   --bg-input: #ffffff;
   --bg-hover: rgba(0,0,0,0.03);
-  --bg-selected: #dce7de;
-  --text-primary: #18211f;  /* Tripzy deep ink */
-  --text-secondary: #3b4542;
-  --text-muted: #6c706a;
-  --text-faint: #a6a39b;   /* muted stone */
-  --border-primary: #e2ded3;
+  --bg-selected: #e2eedc;
+  --text-primary: #142f28;  /* Tripzy deep ink */
+  --text-secondary: #3f554b;
+  --text-muted: #596b61;
+  --text-faint: #aebeb2;   /* muted stone */
+  --border-primary: #d9dfd4;
   --border-secondary: #eeebe3;
   --border-faint: rgba(0,0,0,0.06);
-  --accent: #315c4c;        /* Tripzy forest */
+  --accent: #17604b;        /* Tripzy forest */
   --accent-text: #ffffff;
 
   /* ── Extended semantic tokens (appearance platform) ──────────────
@@ -31,15 +38,15 @@
      defining them is visually inert. Colored schemes override --accent* via
      [data-scheme]; status/shadow/inverse stay scheme-independent. */
   --accent-on: var(--accent);       /* accent as text/icon/border on a surface */
-  --accent-hover: #274a3d;          /* hover state of an accent fill */
-  --accent-subtle: #dce7de;         /* soft sage (chips, selected) */
+  --accent-hover: #104635;          /* hover state of an accent fill */
+  --accent-subtle: #e2eedc;         /* soft sage (chips, selected) */
   --tz-coral: #c97a46;              /* Tripzy restrained warm orange (#D98955, deepened for text contrast) */
   --tz-coral-soft: #f6e8dc;
   --tz-sun: #d98955;
-  --tz-ink: #18211f;
-  --tz-ivory: #f7f5ef;
-  --tz-sage: #dce7de;
-  --tz-stone: #a6a39b;
+  --tz-ink: #142f28;
+  --tz-ivory: #f8f7ef;
+  --tz-sage: #e2eedc;
+  --tz-stone: #aebeb2;
 
   --fs-scale-title: 1;
   --fs-scale-subtitle: 1;
@@ -63,22 +70,23 @@
 }
 
 .dark {
-  --bg-primary: #111513;
-  --bg-secondary: #181d1b;
-  --bg-tertiary: #1e2421;
+  color-scheme: dark;
+  --bg-primary: #0b201c;
+  --bg-secondary: #122e27;
+  --bg-tertiary: #19372f;
   --bg-elevated: rgba(17,21,19,0.84);
-  --bg-card: #161b19;
-  --bg-input: #1e2421;
+  --bg-card: #102a24;
+  --bg-input: #19372f;
   --bg-hover: rgba(255,255,255,0.06);
   --bg-selected: rgba(255,255,255,0.1);
   --text-primary: #f1eee6;
   --text-secondary: #d3cfc5;
-  --text-muted: #a6a39b;
+  --text-muted: #aebeb2;
   --text-faint: #77756e;
-  --border-primary: #2a312d;
-  --border-secondary: #1e2421;
+  --border-primary: #325047;
+  --border-secondary: #19372f;
   --border-faint: rgba(255,255,255,0.07);
-  --accent: #86b49f;
+  --accent: #b9dfaa;
   --accent-text: #0f1a15;
 
   /* Extended semantic tokens (dark) */

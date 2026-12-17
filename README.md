@@ -78,4 +78,4 @@ Firebase guards the browser workspace. FastAPI currently has shared, unauthentic
 
 Project by [gdhanushkumar07](https://github.com/gdhanushkumar07). [Repository](https://github.com/gdhanushkumar07/dejavu-ai) · [Project plan](PROJECT_PLAN.md) · [Synthetic patterns](data/PATTERNS.md).
 
-Public layout, motion, theme and Firebase flow adapted from [Tripzy](https://github.com/gdhanushkumar07/Tripzy). Photos from Tripzy’s WebP assets include [Amber Fort by Jakub Hałun](https://commons.wikimedia.org/wiki/File:20191219_Fort_Amber,_Amer,_Jaipur_0955_9481.jpg) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and [Jal Mahal by A.Savin](https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg) under the [Free Art License](https://artlibre.org/licence/lal/en/).
+Public layout, motion, theme and Firebase flow adapted from [Tripzy](https://github.com/gdhanushkumar07/Tripzy).

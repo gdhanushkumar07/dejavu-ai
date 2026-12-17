@@ -317,8 +317,8 @@ textarea {
   min-width: 0;
 }
 .ledger {
-  background: #214839;
-  color: #fbf7eb;
+  background: var(--forest);
+  color: var(--paper);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -341,10 +341,10 @@ textarea {
 }
 .ledger-icon {
   margin-bottom: 29px;
-  color: #ccdab5;
+  color: var(--pistachio);
 }
 .ledger small {
-  color: #c6d6c2;
+  color: var(--on-forest);
 }
 .ledger h2 {
   font-size: clamp(28px, 2.5vw, 40px);
@@ -354,7 +354,7 @@ textarea {
   font-size: 12px;
   text-transform: capitalize;
   margin: 0;
-  color: #d6e2d6;
+  color: var(--on-forest);
 }
 .ledger p span {
   padding: 0 6px;
@@ -649,8 +649,8 @@ pre {
     font-size: 12px;
   }
   .side nav a[aria-current="page"] {
-    background: var(--bg-card);
-    color: var(--accent-on);
+    background: var(--accent);
+    color: var(--accent-text);
     box-shadow: var(--shadow-sm);
   }
   .side .identity {

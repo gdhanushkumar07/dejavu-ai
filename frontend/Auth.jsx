@@ -15,7 +15,7 @@ import {
   signOut,
 } from "firebase/auth";
 import { Eye, EyeOff } from "lucide-react";
-import { Brand } from "./Home";
+import { Brand, DealTrace } from "./Home";
 
 // Tripzy's Firebase Auth flow, scoped to Dejavu and without its Firestore profile.
 const env = import.meta.env;
@@ -120,15 +120,9 @@ export default function Access({ children }) {
     return <p role="status">Checking your session…</p>;
   return (
     <div className="auth">
-      <div className="auth-photo">
+      <div className="auth-story">
         <Brand />
-        <h2>Carry the lesson forward.</h2>
-        <a
-          className="credit"
-          href="https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg"
-        >
-          Jal Mahal · A.Savin · FAL
-        </a>
+        <DealTrace />
       </div>
       <form onSubmit={submit}>
         <a href="/">← Back to Dejavu AI</a>
