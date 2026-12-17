@@ -5,17 +5,13 @@ import {
   connectAuthEmulator,
   browserLocalPersistence,
   setPersistence,
-  getRedirectResult,
   onAuthStateChanged,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  GoogleAuthProvider,
-  signInWithPopup,
-  signInWithRedirect,
   signOut,
 } from "firebase/auth";
 import { Eye, EyeOff } from "lucide-react";
-import { Brand, DealTrace } from "./Home";
+import { DemoAccess } from "./Demo";
 
 // Tripzy's Firebase Auth flow, scoped to Dejavu and without its Firestore profile.
 const env = import.meta.env;
@@ -43,7 +39,6 @@ function explain(error) {
     "auth/invalid-credential": "Check your email and password.",
     "auth/email-already-in-use":
       "This email already has an account. Try signing in.",
-    "auth/popup-closed-by-user": "Google sign-in was closed.",
     "auth/network-request-failed": emulator
       ? "Start the Firebase Auth emulator and retry."
       : "Check your connection and retry.",
@@ -72,7 +67,6 @@ export default function Access({ children }) {
     async function restore() {
       try {
         await setPersistence(auth, browserLocalPersistence);
-        await getRedirectResult(auth);
       } catch (e) {
         setError(explain(e));
       }
@@ -89,26 +83,16 @@ export default function Access({ children }) {
     if (workspace && !user) location.replace("/login");
     if (!workspace && user) location.replace("/app");
   }, [user]);
-  async function submit(event, google = false) {
+  async function submit(event) {
     event.preventDefault();
     setError("");
     setBusy(true);
     try {
-      if (google) {
-        const provider = new GoogleAuthProvider();
-        try {
-          await signInWithPopup(auth, provider);
-        } catch (e) {
-          if (e.code !== "auth/popup-blocked") throw e;
-          await signInWithRedirect(auth, provider);
-        }
-      } else {
-        const data = new FormData(event.currentTarget);
-        const action = signup
-          ? createUserWithEmailAndPassword
-          : signInWithEmailAndPassword;
-        await action(auth, data.get("email").trim(), data.get("password"));
-      }
+      const data = new FormData(event.currentTarget);
+      const action = signup
+        ? createUserWithEmailAndPassword
+        : signInWithEmailAndPassword;
+      await action(auth, data.get("email").trim(), data.get("password"));
     } catch (e) {
       setError(explain(e));
     } finally {
@@ -119,29 +103,14 @@ export default function Access({ children }) {
   if (workspace || user !== null)
     return <p role="status">Checking your session…</p>;
   return (
-    <div className="auth">
-      <div className="auth-story">
-        <Brand />
-        <DealTrace />
-      </div>
-      <form onSubmit={submit}>
-        <a href="/">← Back to Dejavu AI</a>
-        <h1>{signup ? "Create your account" : "Welcome back"}</h1>
-        {emulator && <p>Local Firebase emulator · Demo accounts only</p>}
-        {!auth ? (
-          <p role="alert">
-            Sign-in needs Firebase configuration. Contact the workspace owner.
-          </p>
-        ) : (
-          <>
-            <button
-              type="button"
-              className="google"
-              disabled={busy}
-              onClick={(e) => submit(e, true)}
-            >
-              {signup ? "Sign up" : "Continue"} with Google
-            </button>
+    <DemoAccess>
+      {auth && (
+        <details className="account-form">
+          <summary>
+            {signup ? "Create an email account" : "Sign in with email"}
+          </summary>
+          <form onSubmit={submit}>
+            {emulator && <p>Local Firebase emulator · Demo accounts only</p>}
             <label className="field">
               Email
               <input
@@ -175,16 +144,16 @@ export default function Access({ children }) {
             <button className="primary" disabled={busy}>
               {busy ? "Please wait…" : signup ? "Create account" : "Sign in"}
             </button>
-          </>
-        )}
-        <p>
-          <a href={signup ? "/login" : "/signup"}>
-            {signup
-              ? "Already registered? Sign in"
-              : "New to Dejavu AI? Sign up"}
-          </a>
-        </p>
-      </form>
-    </div>
+            <p>
+              <a href={signup ? "/login" : "/signup"}>
+                {signup
+                  ? "Already registered? Sign in"
+                  : "New to Dejavu AI? Sign up"}
+              </a>
+            </p>
+          </form>
+        </details>
+      )}
+    </DemoAccess>
   );
 }

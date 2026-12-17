@@ -4,6 +4,12 @@ Dejavu AI helps a sales rep take over an account, examine a discount request, id
 
 ![Deal Advisor showing the Acme recommendation and recalled evidence](docs/advisor.png)
 
+## Try the demo
+
+Choose **Story mode** on the homepage for a seven-step walkthrough, or open **Demo accounts** to explore as a sales rep, manager, finance lead or account lead. The roles change the starting view. Each demo runs on synthetic data with browser-side rules and a saved generic answer. Close Orbit Finance and ask about Acme again to see the new lesson. Demo history lives in session storage for this tab and role. Exit demo clears it.
+
+Run `npm ci --prefix frontend` followed by `npm run dev --prefix frontend` for this experience. No login, emulator, cloud credentials or backend is needed. The separate authenticated workspace uses the live API described below.
+
 ## Run locally
 
 Use Python 3.12, Node 24.12 or later, and npm. From the repository root, prepare the environment once.
@@ -28,7 +34,7 @@ Run the first command in one terminal. Run the second in another, then run the t
 firebase emulators:exec --config frontend/firebase.json --only auth --project demo-dejavu "npm run dev --prefix frontend"
 ```
 
-Open the printed Vite address, normally http://localhost:5173. Choose Get started and create a disposable local account. In development, missing Firebase config selects the local Auth emulator. Emulator accounts are temporary. Vite forwards /api requests to FastAPI. Visit http://127.0.0.1:8011/docs to inspect the API or GET /health to check the process.
+Open the printed Vite address, normally http://localhost:5173. Open /signup, expand Create an email account and create a disposable local account. In development, missing Firebase config selects the local Auth emulator. Emulator accounts are temporary. Vite forwards /api requests to FastAPI. Visit http://127.0.0.1:8011/docs to inspect the API or GET /health to check the process.
 
 Seeding writes 45 synthetic deals and a separate Acme handover with stable document IDs. For an existing seeded bank, use `--handover-only` to refresh just the handover. Seeding leaves previously closed deals in place.
 
@@ -68,9 +74,9 @@ The loss range is descriptive and calculated after inference. A recommendation a
 
 Run `.venv/bin/python -m pytest -q` for offline tests and `npm run build --prefix frontend` for the production bundle. The tests use provider doubles and recorded synthetic evidence. The backtest and live demo require working provider accounts.
 
-For Vercel, set frontend as the project root, allow access to source files outside that directory for the demo data and chart, and build with Vite. frontend/vercel.json handles /login, /signup and /app deep links. Route /api to FastAPI through a same-origin proxy that removes the prefix, or set VITE_API_BASE to a deployed API origin configured to allow the frontend origin. The local Vite proxy runs only during development.
+For Vercel, set frontend as the project root, allow access to source files outside that directory for the demo data and chart, and build with Vite. frontend/vercel.json handles /demo, /login, /signup and /app deep links. Route /api to FastAPI through a same-origin proxy that removes the prefix, or set VITE_API_BASE to a deployed API origin configured to allow the frontend origin. The local Vite proxy runs only during development.
 
-Configure a Dejavu Firebase web app with email/password and Google enabled. Set VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID and VITE_FIREBASE_APP_ID in the frontend build environment. These are Firebase web configuration fields. Keep all server keys out of Vite. Authorize the deployed domain, configure the OAuth handler and test popup and redirect sign-in. Production builds without configuration show a setup message. See [Google sign-in](https://firebase.google.com/docs/auth/web/google-signin) and [redirect configuration](https://firebase.google.com/docs/auth/web/redirect-best-practices).
+For the optional live workspace, enable Firebase email/password and set VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID and VITE_FIREBASE_APP_ID in the frontend build environment. Keep server credentials out of Vite. With no Firebase configuration, production /login and /signup show the demo choices. Google sign-in is paused.
 
 ## Limitations and credits
 

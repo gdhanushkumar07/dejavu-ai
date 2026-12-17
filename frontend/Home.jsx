@@ -138,10 +138,10 @@ function PublicNav() {
             {label}
           </a>
         ))}
-        <a href="/login">Sign in</a>
+        <a href="/login">Demo accounts</a>
       </div>
-      <a className="cta" href="/signup">
-        Get started
+      <a className="cta" href="/demo?role=rep#step-1">
+        Story mode
       </a>
       <button
         className="hamburger"
@@ -230,6 +230,36 @@ export default function Home() {
           { opacity: 0, y: 15, duration: 0.75, stagger: 0.1 },
           0.45,
         );
+      gsap.to(q(".read-progress"), {
+        scaleX: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: scope.current,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: true,
+        },
+      });
+      gsap.from(q(".sequence > div"), {
+        opacity: 0,
+        y: 22,
+        stagger: 0.22,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: q(".sequence")[0],
+          start: "top 90%",
+          end: "bottom 80%",
+          scrub: 0.4,
+        },
+      });
+      q(".handover>div,.annotations p").forEach((el) =>
+        gsap.from(el, {
+          opacity: 0,
+          x: 16,
+          duration: 0.45,
+          scrollTrigger: { trigger: el, start: "top 92%", once: true },
+        }),
+      );
       q("[data-show]").forEach((el) =>
         gsap.from(el, {
           y: 24,
@@ -245,6 +275,7 @@ export default function Home() {
   return (
     <main className="story" ref={scope}>
       <PublicNav />
+      <div className="read-progress" aria-hidden="true" />
       <section className="opening">
         <div className="intro">
           <div className="tz-kicker">Sales intelligence that remembers</div>
@@ -262,11 +293,11 @@ export default function Home() {
             negotiation.
           </p>
           <div className="actions" data-sub>
-            <a className="cta" href="/signup">
-              Get started <ArrowRight size={17} />
+            <a className="cta" href="/demo?role=rep#step-1">
+              Story mode <ArrowRight size={17} />
             </a>
-            <a className="cta outline" href="#how">
-              Explore how it works
+            <a className="cta outline" href="/login">
+              Choose a demo account
             </a>
           </div>
         </div>
@@ -402,8 +433,8 @@ export default function Home() {
           <br />
           to your next call.
         </h2>
-        <a className="cta" href="/signup">
-          Get started <ArrowRight size={16} />
+        <a className="cta" href="/demo?role=rep#step-1">
+          Story mode <ArrowRight size={16} />
         </a>
         <div className="footlinks">
           <Brand />
@@ -412,7 +443,7 @@ export default function Home() {
               {label}
             </a>
           ))}
-          <a href="/login">Sign in</a>
+          <a href="/login">Demo accounts</a>
         </div>
       </footer>
     </main>

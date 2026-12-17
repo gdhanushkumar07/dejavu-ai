@@ -27,10 +27,32 @@ import "./workspace.css";
 import demo from "../data/demo_account.json";
 import { Evidence, Field, Segmented, useDarkMode } from "./ui";
 import Home from "./Home";
-import Access from "./Auth";
 import Backtest from "./Backtest";
 import { post } from "./api";
-
+import { DemoAccess, Guide } from "./Demo";
+import { demoResult, roles, tour } from "./sampleDeals";
+const Access = React.lazy(() => import("./Auth"));
+const preview = location.pathname === "/demo";
+const profile =
+  preview &&
+  roles.find(([id]) => id === new URLSearchParams(location.search).get("role"));
+const sessionKey = profile && "dejavu:demo:" + profile[0];
+function readHistory() {
+  if (!profile) return [];
+  try {
+    return JSON.parse(sessionStorage.getItem(sessionKey)) || [];
+  } catch {
+    return [];
+  }
+}
+function exitDemo() {
+  sessionStorage.removeItem(sessionKey);
+  location.replace("/login");
+}
+function readStep() {
+  const match = profile && location.hash.match(/^#step-(\d+)$/);
+  return match && tour[Number(match[1]) - 1] ? Number(match[1]) - 1 : -1;
+}
 const pages = [
   ["Overview", LayoutDashboard],
   ["Accounts", Building2],
@@ -56,6 +78,7 @@ const routes = {
 };
 const slug = (name) => name.toLowerCase().replaceAll(" ", "-");
 const readPage = () =>
+  tour[readStep()]?.[0] ||
   pages.find(([name]) => slug(name) === location.hash.slice(1))?.[0] ||
   "Deal Advisor";
 function List({ items }) {
@@ -78,7 +101,7 @@ function Answer({ record }) {
       <article className="response">
         <div className="section-label">
           <Check size={17} />
-          Retained in Hindsight
+          {profile ? "Saved in this demo tab" : "Retained in Hindsight"}
         </div>
         <h2>{result.account}</h2>
         <p>{result.lesson}</p>
@@ -94,9 +117,11 @@ function Answer({ record }) {
   return (
     <article className="response">
       <div className="section-label">
-        {result.source === "demo_cache"
-          ? "Saved demo answer"
-          : "Agent response"}
+        {profile
+          ? "Demo • synthetic example"
+          : result.source === "demo_cache"
+            ? "Saved demo answer"
+            : "Agent response"}
       </div>
       {route === "advise" && (
         <>
@@ -153,6 +178,7 @@ function Answer({ record }) {
 }
 
 function App({ user, logout }) {
+  const [step, setStep] = useState(readStep);
   const [page, setPage] = useState(readPage),
     [dark, toggleDark] = useDarkMode();
   const [deal, setDeal] = useState(initialDeal),
@@ -161,25 +187,48 @@ function App({ user, logout }) {
     [buyer, setBuyer] = useState(false),
     [situation, setSituation] = useState("");
   const [closing, setClosing] = useState({
-    account: "",
+    account: profile ? "Orbit Finance" : "",
     industry: "fintech",
     competitor: "Nimbus",
     outcome: "lost",
     discount_pct: 19,
     num_contacts: 1,
-    reason: "",
+    reason: profile ? "Lost to Nimbus with only one contact." : "",
     objections: "",
     rep_lesson: "",
   });
   const submission = useRef(crypto.randomUUID());
-  const [records, setRecords] = useState([]),
+  const [records, setRecords] = useState(readHistory),
     [selected, setSelected] = useState(0),
     [busy, setBusy] = useState(""),
     [error, setError] = useState(null);
   const [mobileNav, setMobileNav] = useState(false);
   const surface = useRef(null);
   useEffect(() => {
+    if (profile)
+      try {
+        sessionStorage.setItem(sessionKey, JSON.stringify(records));
+      } catch {}
+  }, [records]);
+  useEffect(() => {
+    if (step < 0) return;
+    setDeal(initialDeal);
+    setSituation("");
+    setMemory(step !== 1);
+    setBuyer(false);
+    setContacts(1);
+    setError(null);
+    setSelected(0);
+    window.scrollTo({
+      top: 0,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
+  }, [step]);
+  useEffect(() => {
     const change = () => {
+      setStep(readStep());
       setPage(readPage());
       setMobileNav(false);
     };
@@ -247,7 +296,18 @@ function App({ user, logout }) {
         submission_id: submission.current,
       };
     try {
-      const result = await post(route, input);
+      const result = profile
+        ? demoResult(route, input, records)
+        : await post(route, input);
+      if (profile)
+        requestAnimationFrame(() =>
+          document.querySelector(".record-label")?.scrollIntoView({
+            block: "center",
+            behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? "instant"
+              : "smooth",
+          }),
+        );
       setRecords((rs) => [
         {
           route,
@@ -259,7 +319,9 @@ function App({ user, logout }) {
             minute: "2-digit",
           }),
         },
-        ...rs,
+        ...rs.filter(
+          (r) => route !== "close" || r.result.deal_id !== result.deal_id,
+        ),
       ]);
       setSelected(0);
     } catch (err) {
@@ -319,7 +381,9 @@ function App({ user, logout }) {
           <span>
             {user.displayName || user.email}
             <small>
-              <button onClick={logout}>Sign out</button>
+              <button onClick={logout}>
+                {profile ? "Exit demo" : "Sign out"}
+              </button>
             </small>
           </span>
         </div>
@@ -353,6 +417,7 @@ function App({ user, logout }) {
             <h1>{page}</h1>
             <p>{descriptions[page]}</p>
           </header>
+          {profile && <Guide profile={profile} step={step} exit={logout} />}
           {route && (
             <div className="columns">
               <div>
@@ -465,7 +530,9 @@ function App({ user, logout }) {
                       <div className="memory-control">
                         <Layers3 size={19} />
                         <div>
-                          <strong>Hindsight memory</strong>
+                          <strong>
+                            {profile ? "Demo memory" : "Hindsight memory"}
+                          </strong>
                           <small>
                             {memory
                               ? "Use relevant past deals"
@@ -496,7 +563,9 @@ function App({ user, logout }) {
                             advise: "Get recommendation",
                             brief: "Prepare briefing",
                             risk: "Assess risk",
-                            close: "Close & retain lesson",
+                            close: profile
+                              ? "Save demo outcome"
+                              : "Close & retain lesson",
                           }[route]}
                       <ArrowRight size={16} />
                     </button>
@@ -513,6 +582,11 @@ function App({ user, logout }) {
                       {latest.account} · {latest.time}
                     </small>
                     <Answer record={latest} />
+                    {step >= 0 && step < tour.length - 1 && (
+                      <a className="continue-step" href={"#step-" + (step + 2)}>
+                        Next · {tour[step + 1][1]} <ArrowRight size={16} />
+                      </a>
+                    )}
                   </div>
                 )}
               </div>
@@ -534,7 +608,9 @@ function App({ user, logout }) {
                 </div>
                 {route === "close" ? (
                   <section className="lesson-summary">
-                    <div className="section-label">Hindsight memory</div>
+                    <div className="section-label">
+                      {profile ? "Demo memory" : "Hindsight memory"}
+                    </div>
                     <h3>{latest ? "Lesson retained" : "After the close"}</h3>
                     <p>
                       {latest?.result.lesson ||
@@ -641,8 +717,16 @@ function App({ user, logout }) {
 }
 const protectedPaths = ["/login", "/signup", "/app"];
 createRoot(document.getElementById("root")).render(
-  protectedPaths.includes(location.pathname) ? (
-    <Access>{(user, logout) => <App user={user} logout={logout} />}</Access>
+  preview ? (
+    profile ? (
+      <App user={{ displayName: profile[2] }} logout={exitDemo} />
+    ) : (
+      <DemoAccess />
+    )
+  ) : protectedPaths.includes(location.pathname) ? (
+    <React.Suspense fallback={<p role="status">Opening workspace…</p>}>
+      <Access>{(user, logout) => <App user={user} logout={logout} />}</Access>
+    </React.Suspense>
   ) : (
     <Home />
   ),
