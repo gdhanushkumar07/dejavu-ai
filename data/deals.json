@@ -1,0 +1,1616 @@
+[
+  {
+    "deal_id": "D-0001",
+    "account": "Finwave",
+    "industry": "fintech",
+    "rep": "Aisha Khan",
+    "deal_size_usd": 108000,
+    "competitor": "Nimbus",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "price"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 9,
+    "concessions": [
+      "24-month term"
+    ],
+    "outcome": "won",
+    "reason": "Finance signed for two years to lock in renewal pricing.",
+    "call_notes": "VP Operations walked Aisha through the Finwave rollout. The team reviewed a 9% adjustment on the $108,000 proposal. Finance signed for two years to lock in renewal pricing.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0002",
+    "account": "KestrelPay",
+    "industry": "fintech",
+    "rep": "Priya Shah",
+    "deal_size_usd": 98500,
+    "competitor": "Nimbus",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "price"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 10,
+    "concessions": [
+      "24-month term"
+    ],
+    "outcome": "won",
+    "reason": "Finance signed for two years to lock in renewal pricing.",
+    "call_notes": "VP Operations walked Priya through the KestrelPay rollout. The team reviewed a 10% adjustment on the $98,500 proposal. Finance signed for two years to lock in renewal pricing.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0003",
+    "account": "AmberMint",
+    "industry": "fintech",
+    "rep": "Aisha Khan",
+    "deal_size_usd": 39000,
+    "competitor": "Nimbus",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "price"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 10,
+    "concessions": [
+      "24-month term"
+    ],
+    "outcome": "won",
+    "reason": "Finance signed for two years to lock in renewal pricing.",
+    "call_notes": "VP Operations walked Aisha through the AmberMint rollout. The team reviewed a 10% adjustment on the $39,000 proposal. Finance signed for two years to lock in renewal pricing.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0004",
+    "account": "ShorelinePay",
+    "industry": "fintech",
+    "rep": "Daniel Brooks",
+    "deal_size_usd": 16000,
+    "competitor": "Nimbus",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "price"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 11,
+    "concessions": [
+      "24-month term"
+    ],
+    "outcome": "won",
+    "reason": "Finance signed for two years to lock in renewal pricing.",
+    "call_notes": "VP Operations walked Daniel through the ShorelinePay rollout. The team reviewed a 11% adjustment on the $16,000 proposal. Finance signed for two years to lock in renewal pricing.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0005",
+    "account": "CopperLedger",
+    "industry": "fintech",
+    "rep": "Elena Ortiz",
+    "deal_size_usd": 69000,
+    "competitor": "Nimbus",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "price"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 8,
+    "concessions": [
+      "24-month term"
+    ],
+    "outcome": "lost",
+    "reason": "The committee chose Nimbus for its existing banking integration.",
+    "call_notes": "VP Operations walked Elena through the CopperLedger rollout. The team reviewed a 8% adjustment on the $69,000 proposal. The committee chose Nimbus for its existing banking integration.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0006",
+    "account": "Northvault",
+    "industry": "fintech",
+    "rep": "Aisha Khan",
+    "deal_size_usd": 38500,
+    "competitor": "Nimbus",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "price"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 11,
+    "concessions": [
+      "24-month term"
+    ],
+    "outcome": "lost",
+    "reason": "The committee chose Nimbus for its existing banking integration.",
+    "call_notes": "VP Operations walked Aisha through the Northvault rollout. The team reviewed a 11% adjustment on the $38,500 proposal. The committee chose Nimbus for its existing banking integration.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0007",
+    "account": "ClearRemit",
+    "industry": "fintech",
+    "rep": "Priya Shah",
+    "deal_size_usd": 41000,
+    "competitor": "Nimbus",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "price"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 18,
+    "concessions": [
+      "quarterly billing"
+    ],
+    "outcome": "lost",
+    "reason": "The committee chose Nimbus for its existing banking integration.",
+    "call_notes": "VP Operations walked Priya through the ClearRemit rollout. The team reviewed a 18% adjustment on the $41,000 proposal. The committee chose Nimbus for its existing banking integration.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0008",
+    "account": "SlatePay",
+    "industry": "fintech",
+    "rep": "Maya Chen",
+    "deal_size_usd": 52000,
+    "competitor": "Nimbus",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "price"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 19,
+    "concessions": [
+      "quarterly billing"
+    ],
+    "outcome": "lost",
+    "reason": "The committee chose Nimbus for its existing banking integration.",
+    "call_notes": "VP Operations walked Maya through the SlatePay rollout. The team reviewed a 19% adjustment on the $52,000 proposal. The committee chose Nimbus for its existing banking integration.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0009",
+    "account": "LindenCard",
+    "industry": "fintech",
+    "rep": "Daniel Brooks",
+    "deal_size_usd": 47500,
+    "competitor": "Nimbus",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "price"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 20,
+    "concessions": [
+      "quarterly billing"
+    ],
+    "outcome": "lost",
+    "reason": "The committee chose Nimbus for its existing banking integration.",
+    "call_notes": "VP Operations walked Daniel through the LindenCard rollout. The team reviewed a 20% adjustment on the $47,500 proposal. The committee chose Nimbus for its existing banking integration.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0010",
+    "account": "Tidebridge",
+    "industry": "fintech",
+    "rep": "Daniel Brooks",
+    "deal_size_usd": 100500,
+    "competitor": "Nimbus",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "price"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 22,
+    "concessions": [
+      "quarterly billing"
+    ],
+    "outcome": "lost",
+    "reason": "The committee chose Nimbus for its existing banking integration.",
+    "call_notes": "VP Operations walked Daniel through the Tidebridge rollout. The team reviewed a 22% adjustment on the $100,500 proposal. The committee chose Nimbus for its existing banking integration.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0011",
+    "account": "VioletPeak",
+    "industry": "retail",
+    "rep": "Aisha Khan",
+    "deal_size_usd": 25500,
+    "competitor": "Aster",
+    "stakeholders": [
+      "Operations analyst"
+    ],
+    "num_contacts": 1,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 10,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "Our only contact could not get the budget owner into a meeting.",
+    "call_notes": "Operations analyst walked Aisha through the VioletPeak rollout. The team reviewed a 10% adjustment on the $25,500 proposal. Our only contact could not get the budget owner into a meeting.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0012",
+    "account": "Lakewell",
+    "industry": "retail",
+    "rep": "Priya Shah",
+    "deal_size_usd": 73500,
+    "competitor": "Aster",
+    "stakeholders": [
+      "Operations analyst"
+    ],
+    "num_contacts": 1,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 4,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "Our only contact could not get the budget owner into a meeting.",
+    "call_notes": "Operations analyst walked Priya through the Lakewell rollout. The team reviewed a 4% adjustment on the $73,500 proposal. Our only contact could not get the budget owner into a meeting.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0013",
+    "account": "Southmill",
+    "industry": "retail",
+    "rep": "Maya Chen",
+    "deal_size_usd": 116000,
+    "competitor": "Lumen",
+    "stakeholders": [
+      "Operations analyst"
+    ],
+    "num_contacts": 1,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 7,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "Our only contact could not get the budget owner into a meeting.",
+    "call_notes": "Operations analyst walked Maya through the Southmill rollout. The team reviewed a 7% adjustment on the $116,000 proposal. Our only contact could not get the budget owner into a meeting.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0014",
+    "account": "Elmstead",
+    "industry": "manufacturing",
+    "rep": "Rahul Mehta",
+    "deal_size_usd": 101500,
+    "competitor": "Lumen",
+    "stakeholders": [
+      "Operations analyst"
+    ],
+    "num_contacts": 1,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 10,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "Our only contact could not get the budget owner into a meeting.",
+    "call_notes": "Operations analyst walked Rahul through the Elmstead rollout. The team reviewed a 10% adjustment on the $101,500 proposal. Our only contact could not get the budget owner into a meeting.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0015",
+    "account": "Honeybrook",
+    "industry": "retail",
+    "rep": "Daniel Brooks",
+    "deal_size_usd": 116500,
+    "competitor": "Crest",
+    "stakeholders": [
+      "Operations analyst"
+    ],
+    "num_contacts": 1,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 4,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "Our only contact could not get the budget owner into a meeting.",
+    "call_notes": "Operations analyst walked Daniel through the Honeybrook rollout. The team reviewed a 4% adjustment on the $116,500 proposal. Our only contact could not get the budget owner into a meeting.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0016",
+    "account": "FableWorks",
+    "industry": "logistics",
+    "rep": "Daniel Brooks",
+    "deal_size_usd": 85000,
+    "competitor": "Lumen",
+    "stakeholders": [
+      "Operations analyst"
+    ],
+    "num_contacts": 1,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 16,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "won",
+    "reason": "The pilot qualified for the team's discretionary budget.",
+    "call_notes": "Operations analyst walked Daniel through the FableWorks rollout. The team reviewed a 16% adjustment on the $85,000 proposal. The pilot qualified for the team's discretionary budget.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0017",
+    "account": "MarlinTrust",
+    "industry": "fintech",
+    "rep": "Daniel Brooks",
+    "deal_size_usd": 79500,
+    "competitor": "Crest",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "security audit"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 14,
+    "concessions": [
+      "early SOC 2 report"
+    ],
+    "outcome": "won",
+    "reason": "Compliance cleared the vendor after receiving SOC 2 before pricing.",
+    "call_notes": "VP Operations walked Daniel through the MarlinTrust rollout. The team reviewed a 14% adjustment on the $79,500 proposal. Compliance cleared the vendor after receiving SOC 2 before pricing.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0018",
+    "account": "SpringLedger",
+    "industry": "fintech",
+    "rep": "Maya Chen",
+    "deal_size_usd": 35000,
+    "competitor": "Crest",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "security audit"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 7,
+    "concessions": [
+      "early SOC 2 report"
+    ],
+    "outcome": "won",
+    "reason": "Compliance cleared the vendor after receiving SOC 2 before pricing.",
+    "call_notes": "VP Operations walked Maya through the SpringLedger rollout. The team reviewed a 7% adjustment on the $35,000 proposal. Compliance cleared the vendor after receiving SOC 2 before pricing.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0019",
+    "account": "CedarMint",
+    "industry": "fintech",
+    "rep": "Maya Chen",
+    "deal_size_usd": 107000,
+    "competitor": "Crest",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "security audit"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 5,
+    "concessions": [
+      "standard security review"
+    ],
+    "outcome": "lost",
+    "reason": "The audit packet arrived after vendor selection closed.",
+    "call_notes": "VP Operations walked Maya through the CedarMint rollout. The team reviewed a 5% adjustment on the $107,000 proposal. The audit packet arrived after vendor selection closed.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0020",
+    "account": "GreyHarbor",
+    "industry": "fintech",
+    "rep": "Elena Ortiz",
+    "deal_size_usd": 39000,
+    "competitor": "Crest",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "security audit"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 5,
+    "concessions": [
+      "early SOC 2 report"
+    ],
+    "outcome": "won",
+    "reason": "Compliance cleared the vendor after receiving SOC 2 before pricing.",
+    "call_notes": "VP Operations walked Elena through the GreyHarbor rollout. The team reviewed a 5% adjustment on the $39,000 proposal. Compliance cleared the vendor after receiving SOC 2 before pricing.",
+    "holdout": true
+  },
+  {
+    "deal_id": "D-0021",
+    "account": "PearlCard",
+    "industry": "fintech",
+    "rep": "Daniel Brooks",
+    "deal_size_usd": 65000,
+    "competitor": "Aster",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "security audit"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 11,
+    "concessions": [
+      "early SOC 2 report"
+    ],
+    "outcome": "won",
+    "reason": "Compliance cleared the vendor after receiving SOC 2 before pricing.",
+    "call_notes": "VP Operations walked Daniel through the PearlCard rollout. The team reviewed a 11% adjustment on the $65,000 proposal. Compliance cleared the vendor after receiving SOC 2 before pricing.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0022",
+    "account": "OakRemit",
+    "industry": "fintech",
+    "rep": "Rahul Mehta",
+    "deal_size_usd": 116000,
+    "competitor": "Crest",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "security audit"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 5,
+    "concessions": [
+      "standard security review"
+    ],
+    "outcome": "lost",
+    "reason": "The audit packet arrived after vendor selection closed.",
+    "call_notes": "VP Operations walked Rahul through the OakRemit rollout. The team reviewed a 5% adjustment on the $116,000 proposal. The audit packet arrived after vendor selection closed.",
+    "holdout": true
+  },
+  {
+    "deal_id": "D-0023",
+    "account": "DeltaPay",
+    "industry": "fintech",
+    "rep": "Rahul Mehta",
+    "deal_size_usd": 76500,
+    "competitor": "Lumen",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "security audit"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 11,
+    "concessions": [
+      "early SOC 2 report"
+    ],
+    "outcome": "won",
+    "reason": "Compliance cleared the vendor after receiving SOC 2 before pricing.",
+    "call_notes": "VP Operations walked Rahul through the DeltaPay rollout. The team reviewed a 11% adjustment on the $76,500 proposal. Compliance cleared the vendor after receiving SOC 2 before pricing.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0024",
+    "account": "AspenCredit",
+    "industry": "fintech",
+    "rep": "Daniel Brooks",
+    "deal_size_usd": 18000,
+    "competitor": "Crest",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "security audit"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 7,
+    "concessions": [
+      "early SOC 2 report"
+    ],
+    "outcome": "won",
+    "reason": "Compliance cleared the vendor after receiving SOC 2 before pricing.",
+    "call_notes": "VP Operations walked Daniel through the AspenCredit rollout. The team reviewed a 7% adjustment on the $18,000 proposal. Compliance cleared the vendor after receiving SOC 2 before pricing.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0025",
+    "account": "AtlasClearing",
+    "industry": "fintech",
+    "rep": "Rahul Mehta",
+    "deal_size_usd": 55000,
+    "competitor": "Lumen",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "security audit"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 7,
+    "concessions": [
+      "standard security review"
+    ],
+    "outcome": "lost",
+    "reason": "The audit packet arrived after vendor selection closed.",
+    "call_notes": "VP Operations walked Rahul through the AtlasClearing rollout. The team reviewed a 7% adjustment on the $55,000 proposal. The audit packet arrived after vendor selection closed.",
+    "holdout": true
+  },
+  {
+    "deal_id": "D-0026",
+    "account": "LarkCapital",
+    "industry": "fintech",
+    "rep": "Priya Shah",
+    "deal_size_usd": 76000,
+    "competitor": "Aster",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "security audit"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 7,
+    "concessions": [
+      "early SOC 2 report"
+    ],
+    "outcome": "won",
+    "reason": "Compliance cleared the vendor after receiving SOC 2 before pricing.",
+    "call_notes": "VP Operations walked Priya through the LarkCapital rollout. The team reviewed a 7% adjustment on the $76,000 proposal. Compliance cleared the vendor after receiving SOC 2 before pricing.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0027",
+    "account": "Rosebank",
+    "industry": "fintech",
+    "rep": "Aisha Khan",
+    "deal_size_usd": 18500,
+    "competitor": "Crest",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "security audit"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 13,
+    "concessions": [
+      "early SOC 2 report"
+    ],
+    "outcome": "won",
+    "reason": "Compliance cleared the vendor after receiving SOC 2 before pricing.",
+    "call_notes": "VP Operations walked Aisha through the Rosebank rollout. The team reviewed a 13% adjustment on the $18,500 proposal. Compliance cleared the vendor after receiving SOC 2 before pricing.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0028",
+    "account": "HarborMint",
+    "industry": "fintech",
+    "rep": "Maya Chen",
+    "deal_size_usd": 19500,
+    "competitor": "Lumen",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "security audit"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 4,
+    "concessions": [
+      "standard security review"
+    ],
+    "outcome": "lost",
+    "reason": "The audit packet arrived after vendor selection closed.",
+    "call_notes": "VP Operations walked Maya through the HarborMint rollout. The team reviewed a 4% adjustment on the $19,500 proposal. The audit packet arrived after vendor selection closed.",
+    "holdout": true
+  },
+  {
+    "deal_id": "D-0029",
+    "account": "BirchLedger",
+    "industry": "fintech",
+    "rep": "Maya Chen",
+    "deal_size_usd": 16500,
+    "competitor": "Lumen",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "security audit"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 7,
+    "concessions": [
+      "early SOC 2 report"
+    ],
+    "outcome": "won",
+    "reason": "Compliance cleared the vendor after receiving SOC 2 before pricing.",
+    "call_notes": "VP Operations walked Maya through the BirchLedger rollout. The team reviewed a 7% adjustment on the $16,500 proposal. Compliance cleared the vendor after receiving SOC 2 before pricing.",
+    "holdout": true
+  },
+  {
+    "deal_id": "D-0030",
+    "account": "RedfernCredit",
+    "industry": "fintech",
+    "rep": "Rahul Mehta",
+    "deal_size_usd": 84000,
+    "competitor": "Crest",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "security audit"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 11,
+    "concessions": [
+      "early SOC 2 report"
+    ],
+    "outcome": "won",
+    "reason": "Compliance cleared the vendor after receiving SOC 2 before pricing.",
+    "call_notes": "VP Operations walked Rahul through the RedfernCredit rollout. The team reviewed a 11% adjustment on the $84,000 proposal. Compliance cleared the vendor after receiving SOC 2 before pricing.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0031",
+    "account": "MapleTrust",
+    "industry": "fintech",
+    "rep": "Priya Shah",
+    "deal_size_usd": 76500,
+    "competitor": "Lumen",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "security audit"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 16,
+    "concessions": [
+      "standard security review"
+    ],
+    "outcome": "lost",
+    "reason": "The audit packet arrived after vendor selection closed.",
+    "call_notes": "VP Operations walked Priya through the MapleTrust rollout. The team reviewed a 16% adjustment on the $76,500 proposal. The audit packet arrived after vendor selection closed.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0032",
+    "account": "FernPay",
+    "industry": "fintech",
+    "rep": "Elena Ortiz",
+    "deal_size_usd": 78500,
+    "competitor": "Lumen",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "security audit"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 9,
+    "concessions": [
+      "early SOC 2 report"
+    ],
+    "outcome": "won",
+    "reason": "Compliance cleared the vendor after receiving SOC 2 before pricing.",
+    "call_notes": "VP Operations walked Elena through the FernPay rollout. The team reviewed a 9% adjustment on the $78,500 proposal. Compliance cleared the vendor after receiving SOC 2 before pricing.",
+    "holdout": true
+  },
+  {
+    "deal_id": "D-0033",
+    "account": "BrightKiln",
+    "industry": "manufacturing",
+    "rep": "Elena Ortiz",
+    "deal_size_usd": 75500,
+    "competitor": "Aster",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send revised migration schedule on Friday"
+    ],
+    "discount_pct": 6,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "The promised schedule arrived 13 days late. Procurement awarded the slot elsewhere.",
+    "call_notes": "VP Operations walked Elena through the BrightKiln rollout. The team reviewed a 6% adjustment on the $75,500 proposal. The promised schedule arrived 13 days late. Procurement awarded the slot elsewhere.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0034",
+    "account": "Mossfield",
+    "industry": "retail",
+    "rep": "Rahul Mehta",
+    "deal_size_usd": 95500,
+    "competitor": "Lumen",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send revised migration schedule on Friday"
+    ],
+    "discount_pct": 4,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "The promised schedule arrived 15 days late. Procurement awarded the slot elsewhere.",
+    "call_notes": "VP Operations walked Rahul through the Mossfield rollout. The team reviewed a 4% adjustment on the $95,500 proposal. The promised schedule arrived 15 days late. Procurement awarded the slot elsewhere.",
+    "holdout": true
+  },
+  {
+    "deal_id": "D-0035",
+    "account": "TandemWorks",
+    "industry": "retail",
+    "rep": "Aisha Khan",
+    "deal_size_usd": 83000,
+    "competitor": "Crest",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send revised migration schedule on Friday"
+    ],
+    "discount_pct": 11,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "The promised schedule arrived 15 days late. Procurement awarded the slot elsewhere.",
+    "call_notes": "VP Operations walked Aisha through the TandemWorks rollout. The team reviewed a 11% adjustment on the $83,000 proposal. The promised schedule arrived 15 days late. Procurement awarded the slot elsewhere.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0036",
+    "account": "Ironvale",
+    "industry": "logistics",
+    "rep": "Elena Ortiz",
+    "deal_size_usd": 39000,
+    "competitor": "Aster",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send revised migration schedule on Friday"
+    ],
+    "discount_pct": 11,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "won",
+    "reason": "The promised schedule arrived 15 days late. The sponsor reopened review and signed.",
+    "call_notes": "VP Operations walked Elena through the Ironvale rollout. The team reviewed a 11% adjustment on the $39,000 proposal. The promised schedule arrived 15 days late. The sponsor reopened review and signed.",
+    "holdout": true
+  },
+  {
+    "deal_id": "D-0037",
+    "account": "Westmarch",
+    "industry": "manufacturing",
+    "rep": "Rahul Mehta",
+    "deal_size_usd": 106500,
+    "competitor": "Crest",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send revised migration schedule on Friday"
+    ],
+    "discount_pct": 9,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "The promised schedule arrived 17 days late. Procurement awarded the slot elsewhere.",
+    "call_notes": "VP Operations walked Rahul through the Westmarch rollout. The team reviewed a 9% adjustment on the $106,500 proposal. The promised schedule arrived 17 days late. Procurement awarded the slot elsewhere.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0038",
+    "account": "Eastgate",
+    "industry": "manufacturing",
+    "rep": "Priya Shah",
+    "deal_size_usd": 15500,
+    "competitor": "Lumen",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send revised migration schedule on Friday"
+    ],
+    "discount_pct": 9,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "The promised schedule arrived 13 days late. Procurement awarded the slot elsewhere.",
+    "call_notes": "VP Operations walked Priya through the Eastgate rollout. The team reviewed a 9% adjustment on the $15,500 proposal. The promised schedule arrived 13 days late. Procurement awarded the slot elsewhere.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0039",
+    "account": "Stonehaven",
+    "industry": "retail",
+    "rep": "Daniel Brooks",
+    "deal_size_usd": 48500,
+    "competitor": "Aster",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send revised migration schedule on Friday"
+    ],
+    "discount_pct": 11,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "The promised schedule arrived 15 days late. Procurement awarded the slot elsewhere.",
+    "call_notes": "VP Operations walked Daniel through the Stonehaven rollout. The team reviewed a 11% adjustment on the $48,500 proposal. The promised schedule arrived 15 days late. Procurement awarded the slot elsewhere.",
+    "holdout": true
+  },
+  {
+    "deal_id": "D-0040",
+    "account": "Goldcrest",
+    "industry": "retail",
+    "rep": "Daniel Brooks",
+    "deal_size_usd": 94000,
+    "competitor": "Aster",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send revised migration schedule on Friday"
+    ],
+    "discount_pct": 12,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "The promised schedule arrived 13 days late. Procurement awarded the slot elsewhere.",
+    "call_notes": "VP Operations walked Daniel through the Goldcrest rollout. The team reviewed a 12% adjustment on the $94,000 proposal. The promised schedule arrived 13 days late. Procurement awarded the slot elsewhere.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0041",
+    "account": "Hillforge",
+    "industry": "retail",
+    "rep": "Aisha Khan",
+    "deal_size_usd": 42500,
+    "competitor": "Aster",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send revised migration schedule on Friday"
+    ],
+    "discount_pct": 10,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "won",
+    "reason": "The promised schedule arrived 15 days late. The sponsor reopened review and signed.",
+    "call_notes": "VP Operations walked Aisha through the Hillforge rollout. The team reviewed a 10% adjustment on the $42,500 proposal. The promised schedule arrived 15 days late. The sponsor reopened review and signed.",
+    "holdout": true
+  },
+  {
+    "deal_id": "D-0042",
+    "account": "CraneWorks",
+    "industry": "logistics",
+    "rep": "Elena Ortiz",
+    "deal_size_usd": 31000,
+    "competitor": "Crest",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send revised migration schedule on Friday"
+    ],
+    "discount_pct": 8,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "The promised schedule arrived 14 days late. Procurement awarded the slot elsewhere.",
+    "call_notes": "VP Operations walked Elena through the CraneWorks rollout. The team reviewed a 8% adjustment on the $31,000 proposal. The promised schedule arrived 14 days late. Procurement awarded the slot elsewhere.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0043",
+    "account": "SableWorks",
+    "industry": "retail",
+    "rep": "Aisha Khan",
+    "deal_size_usd": 98500,
+    "competitor": "Crest",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send revised migration schedule on Friday"
+    ],
+    "discount_pct": 9,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "The promised schedule arrived 13 days late. Procurement awarded the slot elsewhere.",
+    "call_notes": "VP Operations walked Aisha through the SableWorks rollout. The team reviewed a 9% adjustment on the $98,500 proposal. The promised schedule arrived 13 days late. Procurement awarded the slot elsewhere.",
+    "holdout": true
+  },
+  {
+    "deal_id": "D-0044",
+    "account": "Willowmere",
+    "industry": "logistics",
+    "rep": "Aisha Khan",
+    "deal_size_usd": 74500,
+    "competitor": "Aster",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send revised migration schedule on Friday"
+    ],
+    "discount_pct": 8,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "The promised schedule arrived 17 days late. Procurement awarded the slot elsewhere.",
+    "call_notes": "VP Operations walked Aisha through the Willowmere rollout. The team reviewed a 8% adjustment on the $74,500 proposal. The promised schedule arrived 17 days late. Procurement awarded the slot elsewhere.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0045",
+    "account": "Broadleaf",
+    "industry": "retail",
+    "rep": "Maya Chen",
+    "deal_size_usd": 61500,
+    "competitor": "Crest",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send revised migration schedule on Friday"
+    ],
+    "discount_pct": 14,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "The promised schedule arrived 16 days late. Procurement awarded the slot elsewhere.",
+    "call_notes": "VP Operations walked Maya through the Broadleaf rollout. The team reviewed a 14% adjustment on the $61,500 proposal. The promised schedule arrived 16 days late. Procurement awarded the slot elsewhere.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0046",
+    "account": "Clayfield",
+    "industry": "retail",
+    "rep": "Rahul Mehta",
+    "deal_size_usd": 23500,
+    "competitor": "Aster",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send revised migration schedule on Friday"
+    ],
+    "discount_pct": 12,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "won",
+    "reason": "The promised schedule arrived 9 days late. The sponsor reopened review and signed.",
+    "call_notes": "VP Operations walked Rahul through the Clayfield rollout. The team reviewed a 12% adjustment on the $23,500 proposal. The promised schedule arrived 9 days late. The sponsor reopened review and signed.",
+    "holdout": true
+  },
+  {
+    "deal_id": "D-0047",
+    "account": "Dunwick",
+    "industry": "logistics",
+    "rep": "Daniel Brooks",
+    "deal_size_usd": 41000,
+    "competitor": "Aster",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send revised migration schedule on Friday"
+    ],
+    "discount_pct": 14,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "The promised schedule arrived 11 days late. Procurement awarded the slot elsewhere.",
+    "call_notes": "VP Operations walked Daniel through the Dunwick rollout. The team reviewed a 14% adjustment on the $41,000 proposal. The promised schedule arrived 11 days late. Procurement awarded the slot elsewhere.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0048",
+    "account": "Rainbridge",
+    "industry": "manufacturing",
+    "rep": "Elena Ortiz",
+    "deal_size_usd": 21500,
+    "competitor": "Aster",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send revised migration schedule on Friday"
+    ],
+    "discount_pct": 11,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "The promised schedule arrived 16 days late. Procurement awarded the slot elsewhere.",
+    "call_notes": "VP Operations walked Elena through the Rainbridge rollout. The team reviewed a 11% adjustment on the $21,500 proposal. The promised schedule arrived 16 days late. Procurement awarded the slot elsewhere.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0049",
+    "account": "AsterFoods",
+    "industry": "logistics",
+    "rep": "Daniel Brooks",
+    "deal_size_usd": 46000,
+    "competitor": "Aster",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 4,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "won",
+    "reason": "The pilot met the throughput target.",
+    "call_notes": "VP Operations walked Daniel through the AsterFoods rollout. The team reviewed a 4% adjustment on the $46,000 proposal. The pilot met the throughput target.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0050",
+    "account": "FinchTextiles",
+    "industry": "retail",
+    "rep": "Aisha Khan",
+    "deal_size_usd": 110000,
+    "competitor": "Lumen",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 8,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "The division froze procurement.",
+    "call_notes": "VP Operations walked Aisha through the FinchTextiles rollout. The team reviewed a 8% adjustment on the $110,000 proposal. The division froze procurement.",
+    "holdout": true
+  },
+  {
+    "deal_id": "D-0051",
+    "account": "QuarryWorks",
+    "industry": "retail",
+    "rep": "Daniel Brooks",
+    "deal_size_usd": 33000,
+    "competitor": "Lumen",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 11,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "won",
+    "reason": "Regional rollout funding cleared.",
+    "call_notes": "VP Operations walked Daniel through the QuarryWorks rollout. The team reviewed a 11% adjustment on the $33,000 proposal. Regional rollout funding cleared.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0052",
+    "account": "Sunmeadow",
+    "industry": "retail",
+    "rep": "Maya Chen",
+    "deal_size_usd": 59000,
+    "competitor": "Aster",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 4,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "The division froze procurement.",
+    "call_notes": "VP Operations walked Maya through the Sunmeadow rollout. The team reviewed a 4% adjustment on the $59,000 proposal. The division froze procurement.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0053",
+    "account": "GlassHarbor",
+    "industry": "manufacturing",
+    "rep": "Priya Shah",
+    "deal_size_usd": 58000,
+    "competitor": "Crest",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 5,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "won",
+    "reason": "Regional rollout funding cleared.",
+    "call_notes": "VP Operations walked Priya through the GlassHarbor rollout. The team reviewed a 5% adjustment on the $58,000 proposal. Regional rollout funding cleared.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0054",
+    "account": "Birchwood",
+    "industry": "retail",
+    "rep": "Daniel Brooks",
+    "deal_size_usd": 58000,
+    "competitor": "Crest",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 10,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "The division froze procurement.",
+    "call_notes": "VP Operations walked Daniel through the Birchwood rollout. The team reviewed a 10% adjustment on the $58,000 proposal. The division froze procurement.",
+    "holdout": true
+  },
+  {
+    "deal_id": "D-0055",
+    "account": "BlueSpindle",
+    "industry": "retail",
+    "rep": "Maya Chen",
+    "deal_size_usd": 66000,
+    "competitor": "Aster",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 9,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "won",
+    "reason": "Regional rollout funding cleared.",
+    "call_notes": "VP Operations walked Maya through the BlueSpindle rollout. The team reviewed a 9% adjustment on the $66,000 proposal. Regional rollout funding cleared.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0056",
+    "account": "BayFoundry",
+    "industry": "manufacturing",
+    "rep": "Maya Chen",
+    "deal_size_usd": 50000,
+    "competitor": "Aster",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 10,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "The division froze procurement.",
+    "call_notes": "VP Operations walked Maya through the BayFoundry rollout. The team reviewed a 10% adjustment on the $50,000 proposal. The division froze procurement.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0057",
+    "account": "WindwardPress",
+    "industry": "logistics",
+    "rep": "Elena Ortiz",
+    "deal_size_usd": 85500,
+    "competitor": "Crest",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 15,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "won",
+    "reason": "Regional rollout funding cleared.",
+    "call_notes": "VP Operations walked Elena through the WindwardPress rollout. The team reviewed a 15% adjustment on the $85,500 proposal. Regional rollout funding cleared.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0058",
+    "account": "Flintstone",
+    "industry": "logistics",
+    "rep": "Aisha Khan",
+    "deal_size_usd": 56000,
+    "competitor": "Lumen",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 12,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "The legacy contract renewed automatically.",
+    "call_notes": "VP Operations walked Aisha through the Flintstone rollout. The team reviewed a 12% adjustment on the $56,000 proposal. The legacy contract renewed automatically.",
+    "holdout": false
+  },
+  {
+    "deal_id": "D-0059",
+    "account": "JuniperFreight",
+    "industry": "logistics",
+    "rep": "Maya Chen",
+    "deal_size_usd": 76000,
+    "competitor": "Lumen",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 13,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "won",
+    "reason": "The pilot met the throughput target.",
+    "call_notes": "VP Operations walked Maya through the JuniperFreight rollout. The team reviewed a 13% adjustment on the $76,000 proposal. The pilot met the throughput target.",
+    "holdout": true
+  },
+  {
+    "deal_id": "D-0060",
+    "account": "OrchardLane",
+    "industry": "logistics",
+    "rep": "Daniel Brooks",
+    "deal_size_usd": 84000,
+    "competitor": "Aster",
+    "stakeholders": [
+      "VP Operations",
+      "CFO"
+    ],
+    "num_contacts": 2,
+    "objections": [
+      "rollout effort"
+    ],
+    "promises": [
+      "send implementation timeline"
+    ],
+    "discount_pct": 16,
+    "concessions": [
+      "guided migration"
+    ],
+    "outcome": "lost",
+    "reason": "The legacy contract renewed automatically.",
+    "call_notes": "VP Operations walked Daniel through the OrchardLane rollout. The team reviewed a 16% adjustment on the $84,000 proposal. The legacy contract renewed automatically.",
+    "holdout": false
+  }
+]

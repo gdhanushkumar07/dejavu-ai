@@ -1,0 +1,64 @@
+{
+  "request": {
+    "account": "Acme Payments",
+    "industry": "fintech",
+    "competitor": "Nimbus",
+    "deal_size_usd": 60000,
+    "discount_ask_pct": 20,
+    "objections": []
+  },
+  "on": {
+    "answer": {
+      "discount_band": "9%",
+      "recommended_concessions": [
+        "24-month term"
+      ],
+      "what_lost": [
+        "Existing banking integration with Nimbus"
+      ],
+      "advice": "Offer a 9% discount paired with a 24\u2011month contract to lock in renewal pricing, as this combination secured wins in similar fintech accounts (e.g., Finwave, KestrelPay, AmberMint, ShorelinePay). Emphasize the long\u2011term pricing stability and be prepared to discuss integration pathways that differentiate your solution from Nimbus's existing banking integration. Highlight implementation timelines and any value\u2011added services without attributing past losses to discount levels.",
+      "confidence": "high",
+      "supporting_deal_count": 4,
+      "cited_deal_ids": [
+        "D-0001",
+        "D-0002",
+        "D-0003",
+        "D-0004"
+      ]
+    },
+    "memories": [
+      {
+        "deal_id": "D-0002",
+        "text": "Deal D-0002 at KestrelPay.\nindustry: fintech\nrep: Priya Shah\ndeal size usd: 98500\ncompetitor: Nimbus\nstakeholders: VP Operations, CFO\nnum contacts: 2\nobjections: price\npromises: send implementation timeline\ndiscount pct: 10\nconcessions: 24-month term\noutcome: won\nreason: Finance signed for two years to lock in renewal pricing.\ncall notes: VP Operations walked Priya through the KestrelPay rollout. The team reviewed a 10% adjustment on the $98,500 proposal. Finance signed for two years to lock in renewal pricing."
+      },
+      {
+        "deal_id": "D-0003",
+        "text": "Deal D-0003 at AmberMint.\nindustry: fintech\nrep: Aisha Khan\ndeal size usd: 39000\ncompetitor: Nimbus\nstakeholders: VP Operations, CFO\nnum contacts: 2\nobjections: price\npromises: send implementation timeline\ndiscount pct: 10\nconcessions: 24-month term\noutcome: won\nreason: Finance signed for two years to lock in renewal pricing.\ncall notes: VP Operations walked Aisha through the AmberMint rollout. The team reviewed a 10% adjustment on the $39,000 proposal. Finance signed for two years to lock in renewal pricing."
+      },
+      {
+        "deal_id": "D-0004",
+        "text": "Deal D-0004 at ShorelinePay.\nindustry: fintech\nrep: Daniel Brooks\ndeal size usd: 16000\ncompetitor: Nimbus\nstakeholders: VP Operations, CFO\nnum contacts: 2\nobjections: price\npromises: send implementation timeline\ndiscount pct: 11\nconcessions: 24-month term\noutcome: won\nreason: Finance signed for two years to lock in renewal pricing.\ncall notes: VP Operations walked Daniel through the ShorelinePay rollout. The team reviewed a 11% adjustment on the $16,000 proposal. Finance signed for two years to lock in renewal pricing."
+      },
+      {
+        "deal_id": "D-0001",
+        "text": "Deal D-0001 at Finwave.\nindustry: fintech\nrep: Aisha Khan\ndeal size usd: 108000\ncompetitor: Nimbus\nstakeholders: VP Operations, CFO\nnum contacts: 2\nobjections: price\npromises: send implementation timeline\ndiscount pct: 9\nconcessions: 24-month term\noutcome: won\nreason: Finance signed for two years to lock in renewal pricing.\ncall notes: VP Operations walked Aisha through the Finwave rollout. The team reviewed a 9% adjustment on the $108,000 proposal. Finance signed for two years to lock in renewal pricing."
+      }
+    ]
+  },
+  "off": {
+    "answer": {
+      "discount_band": "0-5%",
+      "recommended_concessions": [
+        "extended payment terms",
+        "implementation assistance",
+        "additional training sessions"
+      ],
+      "what_lost": [],
+      "advice": "Start with the smallest discount range and focus on value-added concessions such as flexible payment terms or extra implementation support. Emphasize the total cost of ownership and ROI, and be prepared to adjust terms based on the prospect's budget constraints. Keep the conversation collaborative and address any concerns about the competitor's offering without directly attributing the discount request to those concerns.",
+      "confidence": "low",
+      "supporting_deal_count": 0,
+      "cited_deal_ids": []
+    },
+    "memories": []
+  }
+}
