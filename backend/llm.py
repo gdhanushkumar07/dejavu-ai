@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 
 from dotenv import dotenv_values
@@ -10,9 +11,9 @@ FALLBACK = "qwen/qwen3-32b"
 
 
 def ask_json(system, user, validate=None):
-    key = dotenv_values(ENV_FILE, interpolate=False).get("GROQ_API_KEY")
+    key = os.environ.get("GROQ_API_KEY") or dotenv_values(ENV_FILE, interpolate=False).get("GROQ_API_KEY")
     if not key:
-        raise RuntimeError("Missing GROQ_API_KEY in .env")
+        raise RuntimeError("Missing GROQ_API_KEY in environment or .env")
     with Groq(api_key=key, max_retries=0, timeout=25) as client:
         for model in (PRIMARY, PRIMARY, FALLBACK):
             try:

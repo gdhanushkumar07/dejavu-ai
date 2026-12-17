@@ -5,6 +5,7 @@
 # Match modes: any, all, any_strict, all_strict, exact. RecallResponse.results is
 # list[RecallResult] with id, text, document_id, chunk_id, tags and fact metadata.
 # Optional response fields: trace, entities, chunks, source_facts, source_facts_truncated.
+import os
 import re
 from pathlib import Path
 
@@ -13,9 +14,9 @@ from hindsight_client import Hindsight
 
 
 def connect():
-    env = dotenv_values(Path(__file__).resolve().parents[1] / ".env", interpolate=False)
+    env = {**dotenv_values(Path(__file__).resolve().parents[1] / ".env", interpolate=False), **os.environ}
     if not env.get("HINDSIGHT_API_KEY"):
-        raise RuntimeError("Missing HINDSIGHT_API_KEY in .env")
+        raise RuntimeError("Missing HINDSIGHT_API_KEY in environment or .env")
     return Hindsight(env.get("HINDSIGHT_BASE_URL") or "https://api.hindsight.ai",
                      api_key=env["HINDSIGHT_API_KEY"]), env.get("BANK_ID") or "sales-team"
 

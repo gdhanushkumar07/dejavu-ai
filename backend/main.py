@@ -1,6 +1,8 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+import os
 from pathlib import Path
 import json
 from typing import Literal
@@ -9,6 +11,14 @@ from uuid import UUID, uuid4
 from .orchestrator import advise, brief, risk, close
 
 app = FastAPI(title="Dejavu AI")
+
+cors_origins = [o.strip() for o in os.environ.get("CORS_ORIGINS", "*").split(",") if o.strip()]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=cors_origins,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 class AdviseRequest(BaseModel):
