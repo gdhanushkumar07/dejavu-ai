@@ -232,3 +232,78 @@
 .demo-art a:focus-visible {
   outline-color: var(--action-green);
 }
+
+.guide {
+  align-items: flex-start;
+  border-left: 3px solid var(--action-green);
+  border-radius: 0 12px 12px 0;
+}
+.guide-actions {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  white-space: normal;
+  gap: 10px;
+}
+.guide-actions button:not(.launch),
+.guide-actions a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.guide-actions button:disabled {
+  opacity: 0.6;
+}
+@media (max-width: 900px) {
+  .guide-actions button {
+    margin-left: 0;
+  }
+}
+
+.nav-guide {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 6px 18px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.signal-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+.confirm-panel {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--border-primary);
+  border-left: 3px solid var(--action-green);
+  border-radius: 10px;
+  background: var(--bg-secondary);
+  display: grid;
+  gap: 8px;
+}
+.confirm-panel p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.evidence-guide {
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--action-green);
+  background: var(--bg-secondary);
+  border-radius: 0 10px 10px 0;
+}
+.evidence-guide small {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-weight: 600;
+}
+.evidence-guide p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+}

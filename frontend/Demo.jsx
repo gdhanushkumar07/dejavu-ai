@@ -6,7 +6,6 @@ import {
   Users,
   Wallet,
   Building2,
-  X,
 } from "lucide-react";
 import { Brand } from "./Home";
 import { roles, tour } from "./sampleDeals";
@@ -36,9 +35,9 @@ export function DemoAccess({ children }) {
         <div>
           <h2>Explore Dejavu AI</h2>
           <p>Start with a guided deal or choose a demo account.</p>
-          <a className="launch" href="/demo?role=rep#step-1">
+          <a className="launch" href="/demo?role=rep">
             <Play size={17} />
-            Start story mode
+            Explore interactive demo
             <ArrowRight size={18} />
           </a>
           <div className="divider">Demo accounts</div>
@@ -65,8 +64,8 @@ export function DemoAccess({ children }) {
             })}
           </div>
           <p className="demo-caption">
-            Synthetic deals · No login required. Changes stay in this browser
-            tab.
+            Synthetic deals · No login required. Confirmed demo lessons are
+            saved separately from team deals.
           </p>
           {children}
         </div>
@@ -75,60 +74,99 @@ export function DemoAccess({ children }) {
   );
 }
 
-export function Guide({ step, profile, exit, needsAction }) {
+const navGuide = [
+  ["Overview", "Your sales intelligence home."],
+  ["Accounts", "Explore companies and opportunities."],
+  ["Deal Advisor", "Generate evidence-backed recommendations."],
+  ["Risk Intelligence", "Understand deal risks."],
+  ["Close & Learn", "Record deal outcomes and lessons."],
+  ["Memory Explorer", "Inspect what Dejavu remembers."],
+];
+
+export function Guide({
+  step,
+  progress,
+  navigate,
+  leave,
+  finish,
+  restart,
+  ready,
+  busy,
+}) {
   const current = tour[step];
+  if (!current)
+    return (
+      <section className="guide">
+        <div>
+          <small>Guided workspace</small>
+          <h3>
+            {progress.finished
+              ? "You've experienced how Dejavu remembers, recalls, advises and learns."
+              : "Explore at your own pace"}
+          </h3>
+          <p>
+            {progress.finished
+              ? "Take your next deal through the same workflow."
+              : "Follow Priya’s Acme opportunity to try each tool in context."}
+          </p>
+        </div>
+        <div className="guide-actions">
+          {progress.current >= 0 && !progress.finished && (
+            <button onClick={() => navigate(progress.current)}>
+              Resume guide
+            </button>
+          )}
+          <button className="launch" disabled={busy} onClick={restart}>
+            {progress.finished || progress.current >= 0
+              ? "Restart guided demo"
+              : "Start guided demo"}
+          </button>
+          {progress.finished && (
+            <>
+              <a href="#accounts">Explore another account</a>
+              <a href="#deal-advisor">Return to Deal Advisor</a>
+              <a href="/signup">Sign up / Continue</a>
+            </>
+          )}
+        </div>
+      </section>
+    );
   return (
-    <section className="guide" aria-label="Demo controls">
+    <section className="guide" aria-label="Guided demo">
       <div>
         <small>
-          {profile[2]} · {profile[1]} ·{" "}
-          {current ? "Story " + (step + 1) + " of " + tour.length : "Demo mode"}
+          Step {step + 1} of {tour.length} · {progress.done.length} completed
         </small>
-        {current && <h3>{current[1]}</h3>}
-        <p>
-          {current
-            ? current[2]
-            : "Synthetic data and local recommendations. Changes stay in this tab."}
-        </p>
+        <h3>{current[1]}</h3>
+        <p>{current[2]}</p>
+        {step === 0 && (
+          <ul className="nav-guide">
+            {navGuide.map(([name, desc]) => (
+              <li key={name}>
+                <strong>{name}:</strong> {desc}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
       <div className="guide-actions">
-        {step > 0 && <a href={"#step-" + step}>Back</a>}
-        {needsAction ? (
-          <button className="launch" type="submit" form="deal-request">
-            {
-              [
-                "Prepare briefing",
-                "Get general advice",
-                "Compare wins",
-                "Assess risk",
-                "Review and save",
-                "Refresh advice",
-              ][step]
-            }{" "}
-            <ArrowRight size={15} />
+        {ready && (
+          <button className="launch" disabled={busy} onClick={finish}>
+            {current[3]} <ArrowRight size={15} />
           </button>
-        ) : (
-          <a
-            className="launch"
-            href={
-              current
-                ? step === tour.length - 1
-                  ? "#overview"
-                  : "#step-" + (step + 2)
-                : "#step-1"
-            }
-          >
-            {current
-              ? step === tour.length - 1
-                ? "Finish"
-                : "Next"
-              : "Story mode"}
-            <ArrowRight size={15} />
-          </a>
         )}
-        <button onClick={exit} aria-label="Exit demo">
-          <X size={18} />
-        </button>
+        {!ready && (
+          <button
+            disabled={busy}
+            onClick={() => (step < 6 ? navigate(step + 1) : leave())}
+          >
+            Skip step
+          </button>
+        )}
+        {step > 0 && (
+          <button onClick={() => navigate(step - 1)}>Previous step</button>
+        )}
+        <button onClick={leave}>Explore independently</button>
       </div>
     </section>
   );

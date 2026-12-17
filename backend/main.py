@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Header
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -37,9 +37,9 @@ def health():
 
 
 @app.post("/advise")
-def recommendation(request: AdviseRequest):
+def recommendation(request: AdviseRequest, demo_session: UUID | None = Header(default=None, alias="X-Recall-Demo")):
     try:
-        return advise(request.model_dump())
+        return advise(request.model_dump(), demo_session=demo_session) if demo_session else advise(request.model_dump())
     except Exception as error:
         cache_file = Path(__file__).parent / "cache/demo.json"
         if cache_file.exists():
@@ -92,3 +92,22 @@ def live(action, payload):
         return action(payload)
     except Exception as error:
         raise HTTPException(503, "Service unavailable. Please try again.") from error
+
+
+@app.post("/demo/close")
+def demo_close(request: CloseRequest, session: UUID = Header(alias="X-Demo-Session")):
+    try:
+        return close(request.model_dump(mode="json"), demo_session=session)
+    except Exception as error:
+        raise HTTPException(503, "Demo lesson could not be saved.") from error
+
+
+@app.post("/demo/memories")
+def demo_memories(session: UUID = Header(alias="X-Demo-Session")):
+    from .memory import recall_deals
+
+    try:
+        return {"memories": recall_deals("Closed deals, outcomes and lessons from this session",
+                                         ["record:close"], demo_session=session)}
+    except Exception as error:
+        raise HTTPException(503, "Demo memory search unavailable.") from error

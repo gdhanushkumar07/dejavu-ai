@@ -1,11 +1,11 @@
-export async function post(route, payload) {
+export async function post(route, payload, headers = {}) {
   let response;
   try {
     response = await fetch(
       (import.meta.env.VITE_API_BASE || "/api") + "/" + route,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...headers },
         body: JSON.stringify(payload),
         signal: AbortSignal.timeout(100000),
       },

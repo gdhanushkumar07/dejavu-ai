@@ -1,6 +1,6 @@
 import json
 from typing import Literal
-from uuid import UUID
+from uuid import UUID, uuid5
 
 from pydantic import BaseModel
 
@@ -19,7 +19,7 @@ class Answer(BaseModel):
     cited_deal_ids: list[str]
 
 
-def advise(deal):
+def advise(deal, *, demo_session=None):
     evidence = []
     if deal["memory_on"]:
         tags = ["industry:" + deal["industry"].strip().lower()]
@@ -27,6 +27,9 @@ def advise(deal):
             tags.append("competitor:" + deal["competitor"].strip().lower())
         evidence = recall_deals(f"Similar wins, losses, discounts and concessions for {json.dumps(deal)}", tags)
         lessons = recall_deals("Recent closed deal lessons for " + json.dumps(deal), tags + ["record:close"])
+        if demo_session:
+            scoped = recall_deals("Matching lessons from this walkthrough", tags + ["record:close"], demo_session=demo_session)
+            lessons = scoped + lessons
         evidence = list({m["deal_id"]: m for m in lessons + evidence}.values())
     else:
         lessons = []
@@ -91,7 +94,7 @@ def risk(deal):
     return {"answer": answer, "memories": [m for m in evidence if m["deal_id"] in answer["similar_lost_deal_ids"]]}
 
 
-def close(deal):
+def close(deal, *, demo_session=None):
     def validate(obj):
         lesson = obj.get("lesson")
         if not isinstance(lesson, str) or not lesson.strip():
@@ -100,8 +103,14 @@ def close(deal):
 
     lesson = ask_json(LESSON, json.dumps(deal), validate)
     doc_id = "D-" + UUID(str(deal.pop("submission_id"))).hex
+    if demo_session:
+        doc_id = "D-" + uuid5(demo_session, doc_id).hex
     entry = dict(deal, deal_id=doc_id, lesson=lesson)
     client, bank = connect()
     with client:
-        retain_deal(client, bank, entry, ["record:close"])
+        tags = ["record:close"]
+        if demo_session:
+            bank += "-walkthrough"
+            tags.append(f"session:{demo_session}")
+        retain_deal(client, bank, entry, tags)
     return {"deal_id": doc_id, "account": deal["account"], "lesson": lesson, "outcome": deal["outcome"]}

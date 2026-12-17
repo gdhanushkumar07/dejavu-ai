@@ -37,8 +37,11 @@ def retain_deal(client, bank, deal, extra_tags=()):
         raise RuntimeError(f"Retain failed for {deal['deal_id']}")
 
 
-def recall_deals(query, tags):
+def recall_deals(query, tags, *, demo_session=None):
     client, bank = connect()
+    if demo_session:
+        bank += "-walkthrough"
+        tags = [*tags, f"session:{demo_session}"]
     with client:
         response = client.recall(bank, query, tags=tags, tags_match="all_strict",
                                  max_tokens=4000, include_chunks=True)

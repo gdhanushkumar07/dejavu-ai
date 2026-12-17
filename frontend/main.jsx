@@ -30,24 +30,32 @@ import Home from "./Home";
 import Backtest from "./Backtest";
 import { post } from "./api";
 import { DemoAccess, Guide } from "./Demo";
-import { demoResult, roles, tour } from "./sampleDeals";
+import { roles, tour } from "./sampleDeals";
 const Access = React.lazy(() => import("./Auth"));
 const preview = location.pathname === "/demo";
 const profile =
   preview &&
   roles.find(([id]) => id === new URLSearchParams(location.search).get("role"));
 const sessionKey = profile && "dejavu:demo:" + profile[0];
-function readHistory() {
-  if (!profile) return [];
+const progressKey = sessionKey && sessionKey + ":guide-v2";
+const freshProgress = () => ({
+  session: crypto.randomUUID(),
+  submission: crypto.randomUUID(),
+  current: -1,
+  done: [],
+  seen: false,
+  finished: false,
+  retained: false,
+});
+function readProgress() {
   try {
-    return JSON.parse(sessionStorage.getItem(sessionKey)) || [];
-  } catch {
-    return [];
-  }
+    const saved = JSON.parse(sessionStorage.getItem(progressKey));
+    if (saved?.session && Array.isArray(saved.done)) return saved;
+  } catch {}
+  return freshProgress();
 }
 function exitDemo() {
-  sessionStorage.removeItem(sessionKey);
-  location.replace("/login");
+  location.assign("/login");
 }
 function readStep() {
   const match = profile && location.hash.match(/^#step-(\d+)$/);
@@ -62,12 +70,17 @@ const pages = [
   ["Memory Explorer", Database],
 ];
 const descriptions = {
-  Overview: "Recent activity in your sales workspace.",
-  Accounts: "Prepare for your next account conversation.",
+  Overview:
+    "Start with the Acme opportunity, then follow its evidence through the workspace.",
+  Accounts:
+    "Open an account to inspect its opportunity, buyer concerns and promises.",
   "Deal Advisor": "Same question, with and without memory.",
-  "Risk Intelligence": "Compare deal signals with past losses.",
-  "Close & Learn": "Keep the lesson from a closed deal.",
-  "Memory Explorer": "Review the exact evidence behind each answer.",
+  "Risk Intelligence":
+    "Compare the number of contacts and access to the budget owner with actual lost deals.",
+  "Close & Learn":
+    "Review the final terms and save the reason so future advice can draw on this outcome.",
+  "Memory Explorer":
+    "Inspect saved deal lessons and the historical records cited in this visit.",
 };
 const { history: handover, ...initialDeal } = demo;
 const routes = {
@@ -101,7 +114,9 @@ function Answer({ record }) {
       <article className="response">
         <div className="section-label">
           <Check size={17} />
-          {profile ? "Saved in this demo tab" : "Retained in Hindsight"}
+          {profile
+            ? "Retained in the demo Hindsight bank"
+            : "Retained in Hindsight"}
         </div>
         <h2>{result.account}</h2>
         <p>{result.lesson}</p>
@@ -117,11 +132,9 @@ function Answer({ record }) {
   return (
     <article className="response">
       <div className="section-label">
-        {profile
-          ? "Demo • synthetic example"
-          : result.source === "demo_cache"
-            ? "Saved demo answer"
-            : "Agent response"}
+        {result.source === "demo_cache"
+          ? "Saved example · live service unavailable"
+          : "Agent response"}
       </div>
       {route === "advise" && (
         <>
@@ -178,6 +191,12 @@ function Answer({ record }) {
 }
 
 function App({ user, logout }) {
+  const [progress, setProgress] = useState(readProgress);
+  const [welcome, setWelcome] = useState(
+    () => profile && !progress.seen && !location.hash,
+  );
+  const [inspected, setInspected] = useState(false);
+  const [searched, setSearched] = useState(null);
   const [step, setStep] = useState(readStep);
   const [page, setPage] = useState(readPage),
     [dark, toggleDark] = useDarkMode();
@@ -197,24 +216,26 @@ function App({ user, logout }) {
     objections: "",
     rep_lesson: "",
   });
-  const submission = useRef(crypto.randomUUID());
-  const [records, setRecords] = useState(readHistory),
+  const submission = useRef(progress.submission);
+  const [records, setRecords] = useState([]),
     [selected, setSelected] = useState(0),
     [busy, setBusy] = useState(""),
-    [error, setError] = useState(null);
+    [error, setError] = useState(null),
+    [confirmClose, setConfirmClose] = useState(false);
   const [mobileNav, setMobileNav] = useState(false);
   const surface = useRef(null);
   useEffect(() => {
     if (profile)
       try {
-        sessionStorage.setItem(sessionKey, JSON.stringify(records));
+        sessionStorage.setItem(progressKey, JSON.stringify(progress));
       } catch {}
-  }, [records]);
+  }, [progress]);
   useEffect(() => {
     if (step < 0) return;
     setDeal(initialDeal);
     setSituation("");
-    setMemory(step !== 1);
+    setMemory(true);
+
     setBuyer(false);
     setContacts(1);
     setError(null);
@@ -228,7 +249,11 @@ function App({ user, logout }) {
   }, [step]);
   useEffect(() => {
     const change = () => {
-      setStep(readStep());
+      setWelcome(false);
+      const destination = readStep();
+      setStep(destination);
+      if (destination >= 0)
+        setProgress((p) => ({ ...p, seen: true, current: destination }));
       setPage(readPage());
       setMobileNav(false);
     };
@@ -260,31 +285,80 @@ function App({ user, logout }) {
             (r) =>
               r.account ===
                 (route === "close" ? closing.account : deal.account) &&
-              (step < 0 || r.step === step) &&
+              (step < 0 || r.step === step || (step === 3 && r.step === 2)) &&
               r.route === route &&
               (route !== "advise" || r.mode === memory),
           );
   const update = (key, value) => setDeal((d) => ({ ...d, [key]: value }));
   const changeClose = (key, value) => {
     submission.current = crypto.randomUUID();
+    setConfirmClose(false);
     setClosing((d) => ({ ...d, [key]: value }));
   };
-  async function submit(e) {
-    e.preventDefault();
+  function navigate(index) {
+    setProgress((p) => ({ ...p, seen: true, current: index }));
+    location.hash = "step-" + (index + 1);
+  }
+  function restart() {
+    const next = freshProgress();
+    setProgress(next);
+    setRecords([]);
+    setInspected(false);
+    setSearched(null);
+    setWelcome(false);
+    setClosing((c) => ({
+      ...c,
+      account: "Orbit Finance",
+      industry: "fintech",
+      competitor: "Nimbus",
+      discount_pct: 19,
+      num_contacts: 1,
+      outcome: "lost",
+      reason: "Lost to Nimbus with only one contact.",
+      rep_lesson: "",
+      objections: "",
+    }));
+    submission.current = next.submission;
+    navigate(0);
+  }
+  function independent() {
+    setWelcome(false);
+    setProgress((p) => ({ ...p, seen: true }));
+    go(page);
+  }
+  function complete() {
+    setProgress((p) => ({
+      ...p,
+      done: [...new Set([...p.done, step])],
+      finished: step === 6,
+    }));
+    if (step === 6) go("Overview");
+    else navigate(step + 1);
+  }
+  async function searchMemories() {
+    setBusy("search");
+    setError(null);
+    try {
+      const result = await post(
+        "demo/memories",
+        {},
+        { "X-Demo-Session": progress.session },
+      );
+      setSearched(result.memories);
+    } catch (err) {
+      setError({ route: "search", message: err.message });
+    } finally {
+      setBusy("");
+    }
+  }
+  async function submit(e, confirmed = false) {
+    e?.preventDefault();
     if (busy) return;
-    if (
-      route === "close" &&
-      !window.confirm(
-        "Save the " +
-          closing.outcome +
-          " outcome for " +
-          closing.account +
-          " at " +
-          closing.discount_pct +
-          "% off?",
-      )
-    )
+    if (route === "close" && !confirmed) {
+      setConfirmClose(true);
       return;
+    }
+    setConfirmClose(false);
     setBusy(route);
     setError(null);
     const payload = {
@@ -310,9 +384,18 @@ function App({ user, logout }) {
         submission_id: submission.current,
       };
     try {
-      const result = profile
-        ? demoResult(route, input, records)
-        : await post(route, input);
+      const path = profile && route === "close" ? "demo/close" : route;
+      const headers =
+        profile && route === "close"
+          ? { "X-Demo-Session": progress.session }
+          : profile && route === "advise" && progress.retained
+            ? { "X-Recall-Demo": progress.session }
+            : {};
+      const result = await post(path, input, headers);
+      if (profile && route === "close") {
+        setProgress((p) => ({ ...p, retained: true }));
+        setSearched(null);
+      }
       if (profile)
         requestAnimationFrame(() =>
           document.querySelector(".record-label")?.scrollIntoView({
@@ -325,6 +408,7 @@ function App({ user, logout }) {
       setRecords((rs) => [
         {
           route,
+          context: input,
           step,
           result,
           account: input.account,
@@ -351,6 +435,7 @@ function App({ user, logout }) {
         key={key}
         label={label}
         type={type}
+        readOnly={step === 4}
         value={obj[key]}
         onChange={(e) => update(key, e.target.value)}
         {...extra}
@@ -368,6 +453,17 @@ function App({ user, logout }) {
       { min: 0, max: 100, step: "any" },
     ],
   ];
+  const canContinue = [
+    true,
+    true,
+    !!latest,
+    inspected,
+    [true, false].every((mode) =>
+      records.some((r) => r.step === 4 && r.mode === mode),
+    ),
+    !!latest || progress.retained,
+    !!searched?.length,
+  ][step];
   const observed = records.filter((r) => r.route !== "close");
   return (
     <div className="shell">
@@ -432,20 +528,55 @@ function App({ user, logout }) {
             <h1>{page}</h1>
             <p>{descriptions[page]}</p>
           </header>
-          {profile && (
-            <Guide
-              profile={profile}
-              step={step}
-              needsAction={step >= 0 && step < 6 && !latest}
-              exit={logout}
-            />
-          )}
+          {profile &&
+            (welcome ? (
+              <section className="guide">
+                <div>
+                  <small>Interactive demo · No account required</small>
+                  <h2>Welcome to Dejavu.</h2>
+                  <p>
+                    Let's explore how an AI sales advisor remembers previous
+                    deals and uses that experience to recommend better
+                    decisions.
+                  </p>
+                </div>
+                <div className="guide-actions">
+                  <button className="launch" onClick={restart}>
+                    Start guided demo
+                  </button>
+                  <button onClick={independent}>Explore independently</button>
+                  <button onClick={independent}>Skip introduction</button>
+                </div>
+              </section>
+            ) : (
+              <Guide
+                step={step}
+                progress={progress}
+                navigate={navigate}
+                leave={independent}
+                restart={restart}
+                finish={complete}
+                busy={!!busy}
+                ready={canContinue}
+              />
+            ))}
           {route && (
             <div className="columns">
               <div>
                 {page === "Accounts" && (
                   <div className="account-history">
-                    <h3>Accounts in this session</h3>
+                    <h3>Account opportunities</h3>
+                    {deal.account === initialDeal.account && (
+                      <>
+                        <p>$60,000 · Fintech · Nimbus · 20% requested</p>
+                        <p>{handover}</p>
+                      </>
+                    )}
+                    {step !== 1 && (
+                      <button onClick={() => go("Deal Advisor")}>
+                        Ask Dejavu for advice
+                      </button>
+                    )}
                     {[
                       ...new Set([
                         initialDeal.account,
@@ -456,7 +587,23 @@ function App({ user, logout }) {
                         type="button"
                         aria-pressed={deal.account === name}
                         key={name}
-                        onClick={() => update("account", name)}
+                        onClick={() => {
+                          const prior = records.find(
+                            (r) => r.account === name && r.context?.industry,
+                          )?.context;
+                          setDeal(
+                            name === initialDeal.account
+                              ? initialDeal
+                              : {
+                                  account: name,
+                                  industry: prior?.industry || "",
+                                  competitor: prior?.competitor || "",
+                                  deal_size_usd: prior?.deal_size_usd || "",
+                                  discount_ask_pct:
+                                    prior?.discount_ask_pct ?? "",
+                                },
+                          );
+                        }}
                       >
                         {name}
                       </button>
@@ -551,6 +698,9 @@ function App({ user, logout }) {
                             value={contacts}
                             onChange={(e) => setContacts(e.target.value)}
                           />
+                          <small className="signal-hint">
+                            Single-threaded deals (1 contact) correlate strongly with late-stage losses.
+                          </small>
                           <label className="check">
                             <input
                               type="checkbox"
@@ -559,6 +709,9 @@ function App({ user, logout }) {
                             />{" "}
                             Economic buyer involved
                           </label>
+                          <small className="signal-hint">
+                            Without budget-owner access, discounts rarely overcome security or priority objections.
+                          </small>
                         </>
                       )}
                     </div>
@@ -566,6 +719,7 @@ function App({ user, logout }) {
                       <label className="field wide">
                         Deal situation <small>Optional</small>
                         <textarea
+                          readOnly={step === 4}
                           value={situation}
                           onChange={(e) => setSituation(e.target.value)}
                           placeholder="Add objections or context from the conversation…"
@@ -576,13 +730,11 @@ function App({ user, logout }) {
                       <div className="memory-control">
                         <Layers3 size={19} />
                         <div>
-                          <strong>
-                            {profile ? "Demo memory" : "Hindsight memory"}
-                          </strong>
+                          <strong>Hindsight memory</strong>
                           <small>
                             {memory
-                              ? "Use relevant past deals"
-                              : "Use general guidance"}
+                              ? "Retrieve historical deals from Hindsight"
+                              : "Generate guidance without historical retrieval"}
                           </small>
                         </div>
                         <Segmented
@@ -595,48 +747,107 @@ function App({ user, logout }) {
                         />
                       </div>
                     )}
-                    <button className="primary" disabled={Boolean(busy)}>
-                      {busy === route
-                        ? {
-                            brief: "Reading account history…",
-                            close: "Saving outcome and lesson…",
-                            risk: "Comparing losses…",
-                            advise: memory
-                              ? "Reviewing past deals…"
-                              : "Preparing guidance…",
-                          }[route]
-                        : {
-                            advise: "Get recommendation",
-                            brief: "Prepare briefing",
-                            risk: "Assess risk",
-                            close: profile
-                              ? "Save demo outcome"
-                              : "Close & retain lesson",
-                          }[route]}
-                      <ArrowRight size={16} />
-                    </button>
+                    {confirmClose && route === "close" ? (
+                      <div className="confirm-panel" role="region" aria-label="Confirm close and retain lesson">
+                        <strong>Confirm before saving to {profile ? "demo memory" : "team memory"}</strong>
+                        <p>
+                          <b>{closing.account}</b> ({closing.industry} vs. {closing.competitor}) ·{" "}
+                          <b>{closing.outcome.toUpperCase()}</b> at <b>{closing.discount_pct}%</b> off ·{" "}
+                          {closing.num_contacts} contact(s)
+                        </p>
+                        <p>Reason: {closing.reason}</p>
+                        <p>
+                          Dejavu will distill a reusable lesson via Groq and retain it in{" "}
+                          {profile
+                            ? "your isolated walkthrough bank so future advice can cite it."
+                            : "the shared Hindsight sales-team bank."}
+                        </p>
+                        <div className="guide-actions">
+                          <button
+                            type="button"
+                            className="primary"
+                            disabled={Boolean(busy)}
+                            onClick={() => submit(null, true)}
+                          >
+                            Confirm &amp; save lesson <ArrowRight size={16} />
+                          </button>
+                          <button
+                            type="button"
+                            disabled={Boolean(busy)}
+                            onClick={() => setConfirmClose(false)}
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <button className="primary" disabled={Boolean(busy)}>
+                        {busy === route
+                          ? {
+                              brief: "Reading account history…",
+                              close: "Saving outcome and lesson…",
+                              risk: "Comparing losses…",
+                              advise: memory
+                                ? "Reviewing past deals…"
+                                : "Preparing guidance…",
+                            }[route]
+                          : {
+                              advise: "Generate deal recommendation",
+                              brief: "Prepare account briefing",
+                              risk: "Assess deal risk",
+                              close: "Close deal and save lesson",
+                            }[route]}
+                        <ArrowRight size={16} />
+                      </button>
+                    )}
                   </fieldset>
                 </form>
+                {step === 3 && !latest && (
+                  <p>
+                    Generate the recommendation again to reopen its evidence
+                    after refreshing.
+                  </p>
+                )}
                 {error?.route === route && (
                   <p role="alert" className="notice">
                     {error.message}
                   </p>
                 )}
                 {latest && (
-                  <div aria-live="polite">
+                  <div aria-live="polite" id="recommendation">
                     <small className="record-label">
                       {latest.account} · {latest.time}
                     </small>
                     <Answer record={latest} />
-                    {step >= 0 && step < tour.length - 1 && (
-                      <a className="continue-step" href={"#step-" + (step + 2)}>
-                        Next · {tour[step + 1][1]} <ArrowRight size={16} />
+                    {step === 3 && (
+                      <a
+                        href="#supporting-evidence"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          document
+                            .getElementById("supporting-evidence")
+                            ?.focus();
+                        }}
+                      >
+                        View supporting deal evidence
                       </a>
+                    )}
+                    {step >= 2 && canContinue && (
+                      <button className="continue-step" onClick={complete}>
+                        Continue to {tour[step + 1]?.[1] || "overview"} →
+                      </button>
                     )}
                   </div>
                 )}
               </div>
-              <div className="rail">
+              <div
+                className="rail"
+                id="supporting-evidence"
+                tabIndex={-1}
+                onToggleCapture={(e) => {
+                  if (step === 3 && e.target.open) setInspected(true);
+                }}
+              >
                 <div className="ledger">
                   <div className="ledger-icon">
                     <Layers3 size={35} />
@@ -652,11 +863,30 @@ function App({ user, logout }) {
                     {route === "close" ? closing.competitor : deal.competitor}
                   </p>
                 </div>
+                {step === 3 && (
+                  <div className="evidence-guide">
+                    <small>How to read this evidence</small>
+                    <p>
+                      <b>Winning precedents</b> show the concessions or terms that closed the deal.{" "}
+                      <b>Losing precedents</b> reveal objections that discounts alone did not solve.
+                      Expand any record below to inspect its original notes.
+                    </p>
+                  </div>
+                )}
+                {step === 3 && latest && (
+                  <button
+                    onClick={() =>
+                      document
+                        .getElementById("recommendation")
+                        ?.scrollIntoView({ block: "center" })
+                    }
+                  >
+                    Return to recommendation
+                  </button>
+                )}
                 {route === "close" ? (
                   <section className="lesson-summary">
-                    <div className="section-label">
-                      {profile ? "Demo memory" : "Hindsight memory"}
-                    </div>
+                    <div className="section-label">Hindsight memory</div>
                     <h3>{latest ? "Lesson retained" : "After the close"}</h3>
                     <p>
                       {latest?.result.lesson ||
@@ -673,6 +903,69 @@ function App({ user, logout }) {
               </div>
             </div>
           )}
+          {step === 4 && (
+            <section className="activity">
+              <h2>Your comparison</h2>
+              {[true, false].map((mode) => {
+                const r = records.find((r) => r.step === 4 && r.mode === mode);
+                return (
+                  <section key={String(mode)}>
+                    <h3>Memory {mode ? "ON" : "OFF"}</h3>
+                    {r ? (
+                      <Answer record={r} />
+                    ) : (
+                      <p>
+                        Select {mode ? "ON" : "OFF"} and generate the
+                        recommendation.
+                      </p>
+                    )}
+                  </section>
+                );
+              })}
+            </section>
+          )}
+          {page === "Memory Explorer" && profile && (
+            <section className="activity">
+              <h2>Your retained lessons</h2>
+              <p>
+                {progress.retained
+                  ? "Search Hindsight for outcomes saved in this walkthrough."
+                  : "Confirm a deal in Close & Learn to search its lesson here."}
+              </p>
+              {progress.retained ? (
+                <button
+                  className="primary"
+                  disabled={!!busy}
+                  onClick={searchMemories}
+                >
+                  {busy === "search"
+                    ? "Searching Hindsight…"
+                    : "Search retained deal memories"}
+                </button>
+              ) : (
+                <a href="#close-&-learn">Open Close &amp; Learn</a>
+              )}
+              {error?.route === "search" && <p role="alert">{error.message}</p>}
+              {searched &&
+                (searched.length ? (
+                  <Evidence memories={searched} />
+                ) : (
+                  <p>No records returned yet. Retry after indexing.</p>
+                ))}
+            </section>
+          )}
+          {page === "Memory Explorer" &&
+            !profile &&
+            records.some((r) => r.route === "close") && (
+              <section className="activity">
+                <h2>Confirmed lessons</h2>
+                {records
+                  .filter((r) => r.route === "close")
+                  .map((r) => (
+                    <Answer key={r.result.deal_id} record={r} />
+                  ))}
+              </section>
+            )}
           {page === "Memory Explorer" && (
             <div className="columns">
               <section className="activity">
@@ -754,10 +1047,13 @@ function App({ user, logout }) {
               </section>
               <section className="activity">
                 <h2>Quick actions</h2>
-                {pages.slice(1, 5).map(([name, Icon]) => (
+                {pages.slice(1).map(([name, Icon]) => (
                   <button className="entry" key={name} onClick={() => go(name)}>
                     <Icon size={18} />
-                    {name}
+                    <span>
+                      {name}
+                      <small>{descriptions[name]}</small>
+                    </span>
                     <ArrowRight size={15} />
                   </button>
                 ))}
